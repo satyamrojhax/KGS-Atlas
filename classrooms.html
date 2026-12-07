@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Classrooms — KGS Atlas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7270ff">
+  <meta name="application-name" content="KGS Atlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KGS Atlas">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kgs_atlas_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var name = localStorage.getItem('kgs_atlas_user_name');
+        if (!name || !name.trim()) {
+          window.location.replace('index.html');
+        }
+      } catch (e) {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-electric-violet: #7270ff;
+      --color-electric-violet-hover: #5e5cf0;
+      --color-deep-indigo: #2f2b4a;
+      --color-midnight-ink: #1c1a2c;
+      --color-slate: #4b5563;
+      --color-silver: #9ca3af;
+      --color-fog: #d9dbda;
+      --color-mist: #e5e7eb;
+      --color-paper: #ffffff;
+      --color-bone: #f9fafb;
+      --color-pebble: #f3f4f6;
+
+      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-cards: 8px;
+      --radius-buttons: 12px;
+      --radius-pills: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-deep-indigo: #f3f4f6;
+      --color-midnight-ink: #ffffff;
+      --color-slate: #a1a1b5;
+      --color-silver: #787792;
+      --color-fog: #3d395c;
+      --color-mist: #2d2a45;
+      --color-paper: #181625;
+      --color-bone: #211e33;
+      --color-pebble: #11101b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01" on, "cv11" on;
+      background-color: var(--color-pebble);
+      color: var(--color-deep-indigo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pills);
+      overflow: hidden;
+      border: 1px solid var(--color-mist);
+      background-color: #ffffff;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-pills);
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-buttons);
+      padding: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--color-deep-indigo);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .tab-badge.is-empty {
+      display: none;
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .user-greeting {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .user-greeting strong {
+      color: var(--color-deep-indigo);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    /* Classroom Header Band */
+    .classroom-header-band {
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      padding-top: 24px;
+    }
+
+    .page-back-row {
+      margin-bottom: 16px;
+    }
+
+    .page-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .page-back-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .classroom-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.75px;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .teacher-meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    /* Section Tabs */
+    .detail-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .detail-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      color: var(--color-slate);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .detail-tab-btn:hover {
+      color: var(--color-deep-indigo);
+    }
+
+    .detail-tab-btn.is-active {
+      color: var(--color-electric-violet);
+      font-weight: 600;
+      border-bottom-color: var(--color-electric-violet);
+    }
+
+    .detail-tab-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      color: var(--color-slate);
+    }
+
+    .detail-tab-btn.is-active .detail-tab-count {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    /* Main Content */
+    .main-band {
+      padding: 32px 0 64px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lecture-card,
+    .doc-card {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .lecture-card:hover,
+    .doc-card:hover {
+      border-color: var(--color-fog);
+    }
+
+    .doc-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .doc-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb-fallback {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-silver);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-pills);
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-slate);
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.43;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn-watch {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-electric-violet);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-watch:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    .btn-complete {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      color: var(--color-deep-indigo);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-complete:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .btn-complete.is-completed {
+      border-color: var(--color-electric-violet);
+      background-color: var(--color-bone);
+      color: var(--color-electric-violet);
+    }
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-watch:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    .btn-view {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-electric-violet);
+      background-color: var(--color-paper);
+      color: var(--color-electric-violet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-view:hover {
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+    }
+
+    /* State & Skeleton */
+    .state-panel {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .state-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    .state-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-slate);
+      max-width: 480px;
+    }
+
+    .state-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-buttons);
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes bubbleBounce {
+      0%, 80%, 100% {
+        transform: scale(0.55);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .bubble-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .bubble-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bubble-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      animation: bubbleBounce 1s infinite ease-in-out both;
+    }
+
+    .bubble-dot:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    .bubble-dot:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+
+    .loading-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 20px;
+    }
+
+    .skeleton-block {
+      background-color: var(--color-bone);
+      border-radius: 4px;
+      animation: skeletonPulse 1.4s ease-in-out infinite;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--color-paper);
+      border-top: 1px solid var(--color-mist);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--color-slate);
+      font-size: 12px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .mobile-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-nav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 10px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .mobile-nav-badge.is-empty {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .desktop-tabs {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+
+      .classroom-header-band {
+        padding-top: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+      }
+
+      .main-band {
+        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .cards-grid,
+      .doc-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      padding: 20px 0;
+      margin-top: 24px;
+    }
+
+    .site-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .site-footer strong {
+      color: var(--color-deep-indigo);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer {
+        margin-top: 16px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="kgs-pwa.css">
+</head>
+<body>
+  <div id="appSplash" role="status" aria-label="Loading KGS Atlas">
+    <div class="app-splash-logo">
+      <img src="icons/icon-512.png" alt="" width="132" height="132" fetchpriority="high" decoding="async">
+    </div>
+    <div class="app-splash-title">KGS Atlas</div>
+    <div class="app-splash-sub">Most Trusted Learning Platform</div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="https://assets.khanglobalstudies.com/x/Images/logos/logo.avif?w=128&d=www.khanglobalstudies.com&q=100"
+            alt="KGS Atlas"
+            width="32"
+            height="32"
+          >
+        </span>
+        <span class="brand-name">KGS Atlas</span>
+      </a>
+
+      <nav class="desktop-tabs" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Courses</span>
+        </a>
+        <a href="my-courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="4" y1="8" x2="7.5" y2="8" />
+            <line x1="4" y1="16" x2="7.5" y2="16" />
+            <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="8.5" y1="8" x2="12" y2="8" />
+            <line x1="8.5" y1="16" x2="12" y2="16" />
+            <g transform="rotate(-14 16 18)">
+              <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+              <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+              <line x1="13.5" y1="16" x2="17" y2="16" />
+            </g>
+          </svg>
+          <span>My Courses</span>
+          <span class="tab-badge is-empty" id="desktopEnrolledBadge">0</span>
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="user-greeting">Welcome, <strong id="userName">User</strong></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="classroom-header-band">
+    <div class="container">
+      <div class="page-back-row">
+        <a href="courses.html" class="page-back-btn" id="backBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+          <span>Back</span>
+        </a>
+      </div>
+
+      <div class="classroom-title-row">
+        <h1 id="classroomTitle">Loading classroom...</h1>
+        <span class="teacher-meta" id="teacherMeta"></span>
+      </div>
+
+      <div class="detail-tabs" role="tablist" aria-label="Classroom sections">
+        <button type="button" class="detail-tab-btn is-active" role="tab" aria-selected="true" data-tab="lectures">
+          <span>Lectures</span>
+          <span class="detail-tab-count" id="countLectures">0</span>
+        </button>
+        <button type="button" class="detail-tab-btn" role="tab" aria-selected="false" data-tab="notes">
+          <span>Notes</span>
+          <span class="detail-tab-count" id="countNotes">0</span>
+        </button>
+        <button type="button" class="detail-tab-btn" role="tab" aria-selected="false" data-tab="dpps">
+          <span>DPPs</span>
+          <span class="detail-tab-count" id="countDpps">0</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-band">
+    <div class="container" id="tabContent"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Courses</span>
+    </a>
+    <a href="my-courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="4" y1="8" x2="7.5" y2="8" />
+        <line x1="4" y1="16" x2="7.5" y2="16" />
+        <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="8.5" y1="8" x2="12" y2="8" />
+        <line x1="8.5" y1="16" x2="12" y2="16" />
+        <g transform="rotate(-14 16 18)">
+          <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+          <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+          <line x1="13.5" y1="16" x2="17" y2="16" />
+        </g>
+      </svg>
+      <span>My Courses</span>
+      <span class="mobile-nav-badge is-empty" id="mobileEnrolledBadge">0</span>
+    </a>
+  </nav>
+
+  <script src="kgs-data.js"></script>
+  <script>
+    (function () {
+      const LESSON_API = 'https://sahukgs.com/api/lesson/';
+      const VIDEO_API = 'https://sahukgs.com/api/video/';
+      const CORS_PROXY = 'https://piewallah-proxy.satyamrojhax.workers.dev/?quest=';
+      const LESSON_CACHE_KEY = 'kgs_atlas_lesson_v1';
+      const VIDEO_CACHE_KEY = 'kgs_atlas_video_v1';
+      const LECTURE_PROGRESS_KEY = 'kgs_atlas_lecture_progress_v1';
+      const ENROLLED_KEY = 'kgs_atlas_enrolled_v1';
+      const USER_NAME_KEY = 'kgs_atlas_user_name';
+      const THEME_KEY = 'kgs_atlas_theme';
+
+      const params = new URLSearchParams(window.location.search);
+      const lessonId = params.get('lesson_id') || params.get('id') || '';
+      const courseIdParam = params.get('course_id') || '';
+      const slugParam = params.get('slug') || '';
+      const nameParam = params.get('name') || '';
+
+      const userNameEl = document.getElementById('userName');
+      const backBtn = document.getElementById('backBtn');
+      const classroomTitle = document.getElementById('classroomTitle');
+      const teacherMeta = document.getElementById('teacherMeta');
+      const tabContent = document.getElementById('tabContent');
+      const themeToggle = document.getElementById('themeToggle');
+      const brandLogoImg = document.getElementById('brandLogoImg');
+      const desktopEnrolledBadge = document.getElementById('desktopEnrolledBadge');
+      const mobileEnrolledBadge = document.getElementById('mobileEnrolledBadge');
+
+      const countLectures = document.getElementById('countLectures');
+      const countNotes = document.getElementById('countNotes');
+      const countDpps = document.getElementById('countDpps');
+      const tabButtons = Array.from(document.querySelectorAll('.detail-tab-btn'));
+
+      const state = {
+        activeTab: 'lectures',
+        lesson: null,
+        loading: true,
+        error: ''
+      };
+
+      brandLogoImg.addEventListener('error', function () {
+        const wrap = brandLogoImg.parentElement;
+        if (!wrap) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'brand-logo-fallback';
+        fallback.textContent = 'K';
+        wrap.replaceChildren(fallback);
+      });
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) {}
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      function loadUserAndBadges() {
+        try {
+          const savedUser = localStorage.getItem(USER_NAME_KEY);
+          if (savedUser && savedUser.trim()) {
+            userNameEl.textContent = savedUser.trim();
+          }
+          const rawEnrolled = localStorage.getItem(ENROLLED_KEY);
+          const count = rawEnrolled ? Object.keys(JSON.parse(rawEnrolled) || {}).length : 0;
+          [desktopEnrolledBadge, mobileEnrolledBadge].forEach(function (badge) {
+            badge.textContent = String(count);
+            if (count > 0) badge.classList.remove('is-empty');
+            else badge.classList.add('is-empty');
+          });
+        } catch (err) {}
+      }
+
+      function getActiveCourseId() {
+        const resolved = (state.lesson && state.lesson.course_id) || courseIdParam;
+        return resolved ? String(resolved) : '';
+      }
+
+      function getCompletedLecturesSet() {
+        const cId = getActiveCourseId();
+        if (!cId) return new Set();
+        try {
+          const raw = localStorage.getItem(LECTURE_PROGRESS_KEY);
+          const map = raw ? JSON.parse(raw) : {};
+          const list = Array.isArray(map[cId]) ? map[cId] : [];
+          return new Set(list.map(Number));
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function toggleLectureCompleted(videoId) {
+        const cId = getActiveCourseId();
+        if (!cId) return false;
+        const numId = Number(videoId);
+        let isNowCompleted = false;
+
+        try {
+          const raw = localStorage.getItem(LECTURE_PROGRESS_KEY);
+          const map = raw && typeof JSON.parse(raw) === 'object' ? JSON.parse(raw) : {};
+          const list = Array.isArray(map[cId]) ? map[cId].map(Number) : [];
+          const idx = list.indexOf(numId);
+          if (idx === -1) {
+            list.push(numId);
+            isNowCompleted = true;
+          } else {
+            list.splice(idx, 1);
+            isNowCompleted = false;
+          }
+          map[cId] = list;
+          localStorage.setItem(LECTURE_PROGRESS_KEY, JSON.stringify(map));
+
+          const rawEnrolled = localStorage.getItem(ENROLLED_KEY);
+          if (rawEnrolled) {
+            const enrolled = JSON.parse(rawEnrolled);
+            if (enrolled && enrolled[cId]) {
+              enrolled[cId].completedLectureIds = list;
+              localStorage.setItem(ENROLLED_KEY, JSON.stringify(enrolled));
+            }
+          }
+        } catch (err) {}
+
+        return isNowCompleted;
+      }
+
+      function updateBackLink(resolvedCourseId) {
+        const cId = courseIdParam || resolvedCourseId;
+        if (cId) {
+          let href = 'course-details.html?id=' + encodeURIComponent(cId);
+          if (slugParam) href += '&slug=' + encodeURIComponent(slugParam);
+          backBtn.href = href;
+        }
+      }
+
+      function safeUrl(url) {
+        if (typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+      }
+
+      function normalizePdfUrl(rawPdfUrl) {
+        const cleanUrl = safeUrl(rawPdfUrl);
+        if (!cleanUrl) return '';
+        return cleanUrl.replace(/^https:\/\/kgs-new-v1\.akamaized\.net\//i, 'https://kgs-v2.akamaized.net/');
+      }
+
+      function buildPdfViewerUrl(rawPdfUrl) {
+        const normalized = normalizePdfUrl(rawPdfUrl);
+        if (!normalized) return '';
+        return 'https://docs.google.com/gview?url=' + encodeURIComponent(normalized);
+      }
+
+      function readVideoCache(id) {
+        try {
+          const raw = localStorage.getItem(VIDEO_CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed[id] ? parsed[id] : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeVideoCache(id, data) {
+        try {
+          const raw = localStorage.getItem(VIDEO_CACHE_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          obj[id] = { fetchedAt: Date.now(), data: data };
+          localStorage.setItem(VIDEO_CACHE_KEY, JSON.stringify(obj));
+        } catch (err) {}
+      }
+
+      function trackPdfOpen(url, title) {
+        if (window.KGS && typeof window.KGS.recordPdfOpen === 'function') {
+          window.KGS.recordPdfOpen({ url: url, title: title });
+        }
+      }
+
+      async function openDppPdf(dpp, viewBtn) {
+        const dppId = String(dpp.id);
+        const cached = readVideoCache(dppId);
+        if (cached && cached.data && cached.data.video_url) {
+          const viewerUrl = buildPdfViewerUrl(cached.data.video_url);
+          if (viewerUrl) {
+            trackPdfOpen(cached.data.video_url, dpp.name || 'DPP');
+            window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+          }
+          return;
+        }
+
+        const originalText = viewBtn.textContent;
+        viewBtn.disabled = true;
+        viewBtn.textContent = 'Opening...';
+
+        try {
+          const data = await fetchJsonViaProxy(VIDEO_API + encodeURIComponent(dppId), 20000);
+          writeVideoCache(dppId, data);
+          const viewerUrl = buildPdfViewerUrl(data && data.video_url);
+          if (viewerUrl) {
+            trackPdfOpen(data && data.video_url, dpp.name || 'DPP');
+            window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            viewBtn.textContent = 'Unavailable';
+          }
+        } catch (err) {
+          viewBtn.textContent = 'Retry';
+        } finally {
+          viewBtn.disabled = false;
+          if (viewBtn.textContent === 'Opening...') {
+            viewBtn.textContent = originalText;
+          }
+        }
+      }
+
+      function formatDate(str) {
+        if (!str) return '—';
+        const d = new Date(str);
+        if (Number.isNaN(d.getTime())) return str;
+        return d.toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'Asia/Kolkata'
+        });
+      }
+
+      function readLessonCache(id) {
+        try {
+          const raw = localStorage.getItem(LESSON_CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed[id] ? parsed[id] : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeLessonCache(id, data) {
+        try {
+          const raw = localStorage.getItem(LESSON_CACHE_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          obj[id] = { fetchedAt: Date.now(), data: data };
+          localStorage.setItem(LESSON_CACHE_KEY, JSON.stringify(obj));
+        } catch (err) {}
+      }
+
+      async function fetchJsonViaProxy(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, timeoutMs || 20000);
+        try {
+          const proxyUrl = CORS_PROXY + encodeURIComponent(url);
+          const res = await fetch(proxyUrl, { signal: controller.signal });
+          if (!res.ok) {
+            throw new Error('Proxy returned status ' + res.status);
+          }
+          const data = await res.json();
+          if (data && data.error) {
+            throw new Error(data.error);
+          }
+          return data;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function getLecturesList() {
+        return state.lesson && Array.isArray(state.lesson.videos) ? state.lesson.videos : [];
+      }
+
+      function getNotesList() {
+        const lectures = getLecturesList();
+        const list = [];
+        lectures.forEach(function (video) {
+          const pdfs = Array.isArray(video.pdfs) ? video.pdfs : [];
+          pdfs.forEach(function (pdf) {
+            const url = safeUrl(pdf && pdf.url);
+            if (!url) return;
+            list.push({
+              title: (pdf.title || video.name || 'Class Notes').trim(),
+              date: video.published_at || '',
+              url: url
+            });
+          });
+        });
+        return list;
+      }
+
+      function getDppsList() {
+        return state.lesson && Array.isArray(state.lesson.notes) ? state.lesson.notes : [];
+      }
+
+      function renderHeader() {
+        const title = (state.lesson && state.lesson.name) || nameParam || 'Classroom';
+        classroomTitle.textContent = title;
+        document.title = title + ' — KGS Atlas';
+
+        if (state.lesson && state.lesson.teacher && state.lesson.teacher.name) {
+          teacherMeta.textContent = state.lesson.teacher.name;
+        } else {
+          teacherMeta.textContent = '';
+        }
+
+        if (state.lesson && state.lesson.course_id) {
+          updateBackLink(state.lesson.course_id);
+        }
+
+        countLectures.textContent = String(getLecturesList().length);
+        countNotes.textContent = String(getNotesList().length);
+        countDpps.textContent = String(getDppsList().length);
+      }
+
+      function createBubbleLoader(labelText) {
+        const wrap = document.createElement('div');
+        wrap.className = 'bubble-loader';
+        wrap.setAttribute('role', 'status');
+        wrap.setAttribute('aria-live', 'polite');
+
+        const dots = document.createElement('span');
+        dots.className = 'bubble-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 3; i += 1) {
+          const dot = document.createElement('span');
+          dot.className = 'bubble-dot';
+          dots.appendChild(dot);
+        }
+
+        const label = document.createElement('span');
+        label.textContent = labelText || 'Loading...';
+        wrap.append(dots, label);
+        return wrap;
+      }
+
+      function renderSkeletonGrid() {
+        const banner = document.createElement('div');
+        banner.className = 'loading-banner';
+        banner.appendChild(createBubbleLoader('Loading classroom...'));
+
+        const grid = document.createElement('div');
+        grid.className = 'cards-grid';
+        for (let i = 0; i < 3; i += 1) {
+          const card = document.createElement('div');
+          card.className = 'lecture-card';
+          card.setAttribute('aria-hidden', 'true');
+
+          const thumb = document.createElement('div');
+          thumb.className = 'skeleton-block';
+          thumb.style.aspectRatio = '16 / 9';
+
+          const line1 = document.createElement('div');
+          line1.className = 'skeleton-block';
+          line1.style.height = '20px';
+          line1.style.width = '80%';
+
+          const line2 = document.createElement('div');
+          line2.className = 'skeleton-block';
+          line2.style.height = '38px';
+
+          card.append(thumb, line1, line2);
+          grid.appendChild(card);
+        }
+        tabContent.replaceChildren(banner, grid);
+      }
+
+      function renderStateBox(title, note, btnLabel, onClick) {
+        const panel = document.createElement('div');
+        panel.className = 'state-panel';
+
+        const h = document.createElement('p');
+        h.className = 'state-title';
+        h.textContent = title;
+        panel.appendChild(h);
+
+        if (note) {
+          const p = document.createElement('p');
+          p.className = 'state-note';
+          p.textContent = note;
+          panel.appendChild(p);
+        }
+
+        if (btnLabel && onClick) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'state-btn';
+          btn.textContent = btnLabel;
+          btn.addEventListener('click', onClick);
+          panel.appendChild(btn);
+        }
+
+        tabContent.replaceChildren(panel);
+      }
+
+      function renderLecturesTab() {
+        if (state.loading && !state.lesson) {
+          renderSkeletonGrid();
+          return;
+        }
+
+        const lectures = getLecturesList();
+        if (lectures.length === 0) {
+          if (state.error) {
+            renderStateBox('Unable to load lectures', state.error, 'Retry', function () {
+              loadLessonData(true);
+            });
+          } else {
+            renderStateBox('No lectures available yet.', '', '', null);
+          }
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'cards-grid';
+        const completedSet = getCompletedLecturesSet();
+
+        lectures.forEach(function (video) {
+          const card = document.createElement('article');
+          card.className = 'lecture-card';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'thumb-wrap';
+          const thumbUrl = safeUrl(video.thumb);
+          if (thumbUrl) {
+            const img = document.createElement('img');
+            img.className = 'thumb-img';
+            img.src = thumbUrl;
+            img.alt = video.name || 'Lecture thumbnail';
+            img.loading = 'lazy';
+            img.addEventListener('error', function () {
+              const fb = document.createElement('span');
+              fb.className = 'thumb-fallback';
+              fb.textContent = 'No preview';
+              thumbWrap.replaceChildren(fb);
+            });
+            thumbWrap.appendChild(img);
+          } else {
+            const fb = document.createElement('span');
+            fb.className = 'thumb-fallback';
+            fb.textContent = 'No preview';
+            thumbWrap.appendChild(fb);
+          }
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'meta-row';
+
+          const datePill = document.createElement('span');
+          datePill.className = 'pill';
+          datePill.textContent = formatDate(video.published_at);
+          metaRow.appendChild(datePill);
+
+          const title = document.createElement('h2');
+          title.className = 'item-title';
+          title.textContent = video.name || 'Untitled Lecture';
+
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
+
+          const watchLink = document.createElement('a');
+          watchLink.className = 'btn-watch';
+          let playerHref = 'videos-player.html?video_id=' + encodeURIComponent(video.id) +
+            '&lesson_id=' + encodeURIComponent(lessonId);
+          const activeCourseId = getActiveCourseId();
+          if (activeCourseId) playerHref += '&course_id=' + encodeURIComponent(activeCourseId);
+          if (slugParam) playerHref += '&slug=' + encodeURIComponent(slugParam);
+          if (video.name) playerHref += '&title=' + encodeURIComponent(video.name);
+          watchLink.href = playerHref;
+          watchLink.textContent = 'Watch';
+
+          const isDone = completedSet.has(Number(video.id));
+          const completeBtn = document.createElement('button');
+          completeBtn.type = 'button';
+          completeBtn.className = 'btn-complete' + (isDone ? ' is-completed' : '');
+          completeBtn.textContent = isDone ? 'Completed' : 'Mark as Complete';
+          completeBtn.addEventListener('click', function () {
+            const nowDone = toggleLectureCompleted(video.id);
+            completeBtn.classList.toggle('is-completed', nowDone);
+            completeBtn.textContent = nowDone ? 'Completed' : 'Mark as Complete';
+          });
+
+          actions.append(watchLink, completeBtn);
+
+          card.append(thumbWrap, metaRow, title, actions);
+          grid.appendChild(card);
+        });
+
+        tabContent.replaceChildren(grid);
+      }
+
+      function renderNotesTab() {
+        if (state.loading && !state.lesson) {
+          renderSkeletonGrid();
+          return;
+        }
+
+        const notes = getNotesList();
+        if (notes.length === 0) {
+          if (state.error) {
+            renderStateBox('Unable to load notes', state.error, 'Retry', function () {
+              loadLessonData(true);
+            });
+          } else {
+            renderStateBox('No class notes available yet.', '', '', null);
+          }
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'doc-grid';
+
+        notes.forEach(function (note) {
+          const card = document.createElement('article');
+          card.className = 'doc-card';
+
+          const info = document.createElement('div');
+          info.className = 'doc-info';
+
+          const title = document.createElement('h2');
+          title.className = 'item-title';
+          title.textContent = note.title;
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'meta-row';
+          const datePill = document.createElement('span');
+          datePill.className = 'pill';
+          datePill.textContent = formatDate(note.date);
+          metaRow.appendChild(datePill);
+
+          info.append(title, metaRow);
+
+          const viewLink = document.createElement('a');
+          viewLink.className = 'btn-view';
+          viewLink.href = buildPdfViewerUrl(note.url);
+          viewLink.target = '_blank';
+          viewLink.rel = 'noopener noreferrer';
+          viewLink.textContent = 'View';
+          viewLink.addEventListener('click', function () {
+            trackPdfOpen(note.url, note.title || 'PDF Notes');
+          });
+
+          card.append(info, viewLink);
+          grid.appendChild(card);
+        });
+
+        tabContent.replaceChildren(grid);
+      }
+
+      function renderDppsTab() {
+        if (state.loading && !state.lesson) {
+          renderSkeletonGrid();
+          return;
+        }
+
+        const dpps = getDppsList();
+        if (dpps.length === 0) {
+          if (state.error) {
+            renderStateBox('Unable to load DPPs', state.error, 'Retry', function () {
+              loadLessonData(true);
+            });
+          } else {
+            renderStateBox('No DPPs available yet.', '', '', null);
+          }
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'doc-grid';
+
+        dpps.forEach(function (dpp) {
+          const card = document.createElement('article');
+          card.className = 'doc-card';
+
+          const info = document.createElement('div');
+          info.className = 'doc-info';
+
+          const title = document.createElement('h2');
+          title.className = 'item-title';
+          title.textContent = dpp.name || 'Untitled DPP';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'meta-row';
+          const datePill = document.createElement('span');
+          datePill.className = 'pill';
+          datePill.textContent = formatDate(dpp.published_at);
+          metaRow.appendChild(datePill);
+
+          info.append(title, metaRow);
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'btn-view';
+          viewBtn.textContent = 'View';
+          viewBtn.addEventListener('click', function () {
+            openDppPdf(dpp, viewBtn);
+          });
+
+          card.append(info, viewBtn);
+          grid.appendChild(card);
+        });
+
+        tabContent.replaceChildren(grid);
+      }
+
+      function renderActiveTab() {
+        if (state.activeTab === 'lectures') renderLecturesTab();
+        else if (state.activeTab === 'notes') renderNotesTab();
+        else if (state.activeTab === 'dpps') renderDppsTab();
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          if (!target) return;
+          state.activeTab = target;
+          tabButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderActiveTab();
+        });
+      });
+
+      async function loadLessonData(force) {
+        if (!lessonId) {
+          state.loading = false;
+          classroomTitle.textContent = 'Classroom';
+          renderStateBox('No classroom selected.', '', 'Browse Courses', function () {
+            window.location.href = 'courses.html';
+          });
+          return;
+        }
+
+        const cached = readLessonCache(lessonId);
+        if (cached && cached.data && !force) {
+          state.lesson = cached.data;
+          state.loading = false;
+          renderHeader();
+          renderActiveTab();
+          return;
+        }
+
+        state.loading = true;
+        renderActiveTab();
+
+        state.error = '';
+
+        try {
+          const data = await fetchJsonViaProxy(LESSON_API + encodeURIComponent(lessonId), 20000);
+          state.lesson = data;
+          state.error = '';
+          writeLessonCache(lessonId, data);
+        } catch (err) {
+          if (!state.lesson) {
+            state.error = 'Unable to load classroom data via proxy.';
+          }
+        } finally {
+          state.loading = false;
+          renderHeader();
+          renderActiveTab();
+        }
+      }
+
+      loadUserAndBadges();
+      updateBackLink('');
+      if (nameParam) {
+        classroomTitle.textContent = nameParam;
+        document.title = nameParam + ' — KGS Atlas';
+      }
+      loadLessonData(false);
+    })();
+  </script>
+  <script src="kgs-pwa.js"></script>
+</body>
+</html>

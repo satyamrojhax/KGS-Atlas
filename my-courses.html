@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Courses — KGS Atlas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7270ff">
+  <meta name="application-name" content="KGS Atlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KGS Atlas">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kgs_atlas_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var name = localStorage.getItem('kgs_atlas_user_name');
+        if (!name || !name.trim()) {
+          window.location.replace('index.html');
+        }
+      } catch (e) {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-electric-violet: #7270ff;
+      --color-electric-violet-hover: #5e5cf0;
+      --color-deep-indigo: #2f2b4a;
+      --color-midnight-ink: #1c1a2c;
+      --color-slate: #4b5563;
+      --color-silver: #9ca3af;
+      --color-fog: #d9dbda;
+      --color-mist: #e5e7eb;
+      --color-paper: #ffffff;
+      --color-bone: #f9fafb;
+      --color-pebble: #f3f4f6;
+
+      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-cards: 8px;
+      --radius-inputs: 8px;
+      --radius-buttons: 12px;
+      --radius-pills: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-deep-indigo: #f3f4f6;
+      --color-midnight-ink: #ffffff;
+      --color-slate: #a1a1b5;
+      --color-silver: #787792;
+      --color-fog: #3d395c;
+      --color-mist: #2d2a45;
+      --color-paper: #181625;
+      --color-bone: #211e33;
+      --color-pebble: #11101b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01" on, "cv11" on;
+      background-color: var(--color-pebble);
+      color: var(--color-deep-indigo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pills);
+      overflow: hidden;
+      border: 1px solid var(--color-mist);
+      background-color: #ffffff;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-pills);
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-buttons);
+      padding: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--color-deep-indigo);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--color-paper);
+      color: var(--color-electric-violet);
+      font-weight: 600;
+      border: 1px solid var(--color-mist);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .tab-badge.is-empty {
+      display: none;
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .user-greeting {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .user-greeting strong {
+      color: var(--color-deep-indigo);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    /* Header Band */
+    .header-band {
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      padding: 32px 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.11;
+      letter-spacing: -1px;
+      color: var(--color-deep-indigo);
+    }
+
+    .accent {
+      color: var(--color-electric-violet);
+    }
+
+    .status-meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    /* Main Grid */
+    .main-band {
+      padding: 32px 0 64px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.15s ease;
+    }
+
+    .course-card:hover {
+      border-color: var(--color-fog);
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb-fallback {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-silver);
+    }
+
+    .course-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.43;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    /* Continue Learning Progress Button */
+    .progress-btn {
+      margin-top: auto;
+      position: relative;
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-electric-violet);
+      background-color: var(--color-bone);
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: block;
+    }
+
+    .progress-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    .progress-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .progress-layer-base {
+      color: var(--color-deep-indigo);
+    }
+
+    .progress-layer-fill {
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+      transition: clip-path 0.25s ease;
+    }
+
+    .progress-pct {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    /* Empty State */
+    .state-panel {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .state-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    .state-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-buttons);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .state-btn:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    /* Learning Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(17, 16, 27, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82dvh;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--color-mist);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--color-deep-indigo);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-empty {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-slate);
+    }
+
+    .module-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-cards);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      cursor: pointer;
+    }
+
+    .module-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--color-electric-violet);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .module-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .module-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .module-meta {
+      font-size: 12px;
+      color: var(--color-silver);
+    }
+
+    .modal-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--color-mist);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-remove {
+      padding: 10px 16px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      color: var(--color-slate);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      border-color: var(--color-deep-indigo);
+      color: var(--color-deep-indigo);
+    }
+
+    .btn-open-kgs {
+      padding: 10px 20px;
+      border-radius: var(--radius-buttons);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-open-kgs:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--color-paper);
+      border-top: 1px solid var(--color-mist);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--color-slate);
+      font-size: 12px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .mobile-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-nav-btn.is-active {
+      color: var(--color-electric-violet);
+      font-weight: 600;
+    }
+
+    .mobile-nav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 10px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .mobile-nav-badge.is-empty {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .desktop-tabs {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .header-band {
+        padding: 24px 0;
+      }
+
+      h1 {
+        font-size: 32px;
+        letter-spacing: -0.8px;
+      }
+
+      .main-band {
+        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      padding: 20px 0;
+      margin-top: 24px;
+    }
+
+    .site-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .site-footer strong {
+      color: var(--color-deep-indigo);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer {
+        margin-top: 16px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="kgs-pwa.css">
+</head>
+<body>
+  <div id="appSplash" role="status" aria-label="Loading KGS Atlas">
+    <div class="app-splash-logo">
+      <img src="icons/icon-512.png" alt="" width="132" height="132" fetchpriority="high" decoding="async">
+    </div>
+    <div class="app-splash-title">KGS Atlas</div>
+    <div class="app-splash-sub">Most Trusted Learning Platform</div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="https://assets.khanglobalstudies.com/x/Images/logos/logo.avif?w=128&d=www.khanglobalstudies.com&q=100"
+            alt="KGS Atlas"
+            width="32"
+            height="32"
+          >
+        </span>
+        <span class="brand-name">KGS Atlas</span>
+      </a>
+
+      <nav class="desktop-tabs" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Courses</span>
+        </a>
+        <a href="my-courses.html" class="nav-tab is-active" aria-current="page">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="4" y1="8" x2="7.5" y2="8" />
+            <line x1="4" y1="16" x2="7.5" y2="16" />
+            <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="8.5" y1="8" x2="12" y2="8" />
+            <line x1="8.5" y1="16" x2="12" y2="16" />
+            <g transform="rotate(-14 16 18)">
+              <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+              <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+              <line x1="13.5" y1="16" x2="17" y2="16" />
+            </g>
+          </svg>
+          <span>My Courses</span>
+          <span class="tab-badge is-empty" id="desktopEnrolledBadge">0</span>
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="user-greeting">Welcome, <strong id="userName">User</strong></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="header-band">
+    <div class="container">
+      <div class="header-top">
+        <h1>My <span class="accent">Courses</span></h1>
+        <span class="status-meta" id="statusMeta">0 enrolled</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-band">
+    <div class="container">
+      <div id="myCoursesContainer"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="learningModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalCourseTitle"></h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-remove" id="modalRemoveBtn">Unenroll</button>
+        <a class="btn-open-kgs" id="modalOpenKgsLink" href="#" target="_blank" rel="noopener noreferrer">Open Course</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Courses</span>
+    </a>
+    <a href="my-courses.html" class="mobile-nav-btn is-active" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="4" y1="8" x2="7.5" y2="8" />
+        <line x1="4" y1="16" x2="7.5" y2="16" />
+        <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="8.5" y1="8" x2="12" y2="8" />
+        <line x1="8.5" y1="16" x2="12" y2="16" />
+        <g transform="rotate(-14 16 18)">
+          <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+          <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+          <line x1="13.5" y1="16" x2="17" y2="16" />
+        </g>
+      </svg>
+      <span>My Courses</span>
+      <span class="mobile-nav-badge is-empty" id="mobileEnrolledBadge">0</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://api.khanglobalstudies.com/v1/courses';
+      const CORS_PROXY = 'https://piewallah-proxy.satyamrojhax.workers.dev/?quest=';
+      const KGS_COURSE_URL = 'https://www.khanglobalstudies.com/courses/';
+      const USER_NAME_KEY = 'kgs_atlas_user_name';
+      const ENROLLED_KEY = 'kgs_atlas_enrolled_v1';
+      const DETAILS_CACHE_KEY = 'kgs_atlas_course_details_v1';
+      const THEME_KEY = 'kgs_atlas_theme';
+      const DETAIL_TTL_MS = 30 * 60 * 1000;
+
+      const userNameEl = document.getElementById('userName');
+      const statusMetaEl = document.getElementById('statusMeta');
+      const myCoursesContainer = document.getElementById('myCoursesContainer');
+      const themeToggle = document.getElementById('themeToggle');
+      const brandLogoImg = document.getElementById('brandLogoImg');
+      const desktopEnrolledBadge = document.getElementById('desktopEnrolledBadge');
+      const mobileEnrolledBadge = document.getElementById('mobileEnrolledBadge');
+
+      const learningModal = document.getElementById('learningModal');
+      const modalCourseTitle = document.getElementById('modalCourseTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalRemoveBtn = document.getElementById('modalRemoveBtn');
+      const modalOpenKgsLink = document.getElementById('modalOpenKgsLink');
+
+      const state = {
+        enrolledMap: {},
+        detailsCache: {},
+        activeCourseId: null,
+        progressButtons: new Map()
+      };
+
+      brandLogoImg.addEventListener('error', function () {
+        const wrap = brandLogoImg.parentElement;
+        if (!wrap) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'brand-logo-fallback';
+        fallback.textContent = 'K';
+        wrap.replaceChildren(fallback);
+      });
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) {}
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      function loadUserName() {
+        try {
+          const saved = localStorage.getItem(USER_NAME_KEY);
+          if (saved && saved.trim()) {
+            userNameEl.textContent = saved.trim();
+          }
+        } catch (err) {}
+      }
+
+      function loadEnrolledFromStorage() {
+        try {
+          const raw = localStorage.getItem(ENROLLED_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.enrolledMap = parsed;
+          }
+        } catch (err) {}
+      }
+
+      function saveEnrolledToStorage() {
+        try {
+          localStorage.setItem(ENROLLED_KEY, JSON.stringify(state.enrolledMap));
+        } catch (err) {}
+      }
+
+      function loadDetailsCache() {
+        try {
+          const raw = localStorage.getItem(DETAILS_CACHE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.detailsCache = parsed;
+          }
+        } catch (err) {}
+      }
+
+      function saveDetailsCache() {
+        try {
+          localStorage.setItem(DETAILS_CACHE_KEY, JSON.stringify(state.detailsCache));
+        } catch (err) {}
+      }
+
+      function safeImageUrl(url) {
+        if (typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+      }
+
+      function getExploreUrl(course) {
+        if (course && course.slug) {
+          return KGS_COURSE_URL + encodeURIComponent(course.slug);
+        }
+        return 'https://www.khanglobalstudies.com/courses';
+      }
+
+      function getClassroomsForCourse(course) {
+        if (!course || !course.slug) return [];
+        const entry = state.detailsCache[course.slug];
+        if (entry && Array.isArray(entry.classrooms)) {
+          return entry.classrooms;
+        }
+        return [];
+      }
+
+      function getCompletedLectureIdsForCourse(course) {
+        const merged = new Set(
+          Array.isArray(course.completedLectureIds) ? course.completedLectureIds.map(Number) : []
+        );
+        try {
+          const raw = localStorage.getItem('kgs_atlas_lecture_progress_v1');
+          if (raw) {
+            const map = JSON.parse(raw);
+            const list = map && Array.isArray(map[String(course.id)]) ? map[String(course.id)] : [];
+            list.forEach(function (id) { merged.add(Number(id)); });
+          }
+        } catch (err) {}
+        return merged;
+      }
+
+      function computeRealProgress(course) {
+        if (!course) return 0;
+        const completedLectures = getCompletedLectureIdsForCourse(course);
+        const entry = course.slug ? state.detailsCache[course.slug] : null;
+        if (!entry) return 0;
+
+        const classrooms = Array.isArray(entry.classrooms) ? entry.classrooms : [];
+        const totalVideos = classrooms.reduce(function (sum, c) {
+          return sum + (Number(c.video) || 0);
+        }, 0);
+
+        if (totalVideos > 0) {
+          if (completedLectures.size === 0) return 0;
+          return Math.min(100, Math.max(1, Math.round((completedLectures.size / totalVideos) * 100)));
+        }
+
+        if (classrooms.length > 0) {
+          const completedIds = Array.isArray(course.completedIds) ? course.completedIds : [];
+          const classroomIdSet = new Set(classrooms.map(function (c) { return c.id; }));
+          const completedCount = completedIds.filter(function (id) {
+            return classroomIdSet.has(id);
+          }).length;
+          return Math.round((completedCount / classrooms.length) * 100);
+        }
+
+        // Fallback to real schedule timeline only after confirming batch has no published modules
+        if (course.start_at && course.end_at) {
+          const startMs = new Date(course.start_at).getTime();
+          const endMs = new Date(course.end_at).getTime();
+          const nowMs = Date.now();
+          if (!Number.isNaN(startMs) && !Number.isNaN(endMs) && endMs > startMs) {
+            if (nowMs <= startMs) return 0;
+            if (nowMs >= endMs) return 100;
+            return Math.round(((nowMs - startMs) / (endMs - startMs)) * 100);
+          }
+        }
+
+        return 0;
+      }
+
+      function updateProgressButtonUI(courseId) {
+        const course = state.enrolledMap[String(courseId)];
+        const btn = state.progressButtons.get(String(courseId));
+        if (!course || !btn) return;
+
+        const pct = computeRealProgress(course);
+        btn.style.setProperty('--progress', pct + '%');
+        btn.setAttribute('aria-label', 'Continue Learning ' + course.title + ', ' + pct + ' percent');
+        const pctSpans = btn.querySelectorAll('.progress-pct');
+        pctSpans.forEach(function (el) {
+          el.textContent = pct + '%';
+        });
+      }
+
+      async function fetchJsonWithCorsFallback(url) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            return await res.json();
+          }
+        } catch (err) {
+          // CORS or network error: fall back to proxy
+        }
+        const proxyRes = await fetch(CORS_PROXY + encodeURIComponent(url));
+        if (!proxyRes.ok) {
+          throw new Error('Proxy returned status ' + proxyRes.status);
+        }
+        return await proxyRes.json();
+      }
+
+      async function fetchCourseDetail(course) {
+        if (!course || !course.slug) return null;
+        const cached = state.detailsCache[course.slug];
+        if (cached && Array.isArray(cached.classrooms)) {
+          return cached;
+        }
+
+        try {
+          const data = await fetchJsonWithCorsFallback(API_BASE + '/' + encodeURIComponent(course.slug));
+          const classrooms = Array.isArray(data.classrooms)
+            ? data.classrooms.map(function (c) {
+                return {
+                  id: c.id,
+                  name: c.name || 'Module',
+                  video: Number(c.video) || 0,
+                  note: Number(c.note) || 0
+                };
+              })
+            : [];
+          state.detailsCache[course.slug] = {
+            fetchedAt: Date.now(),
+            classrooms: classrooms
+          };
+          saveDetailsCache();
+          updateProgressButtonUI(course.id);
+          return state.detailsCache[course.slug];
+        } catch (err) {
+          return cached || null;
+        }
+      }
+
+      function updateEnrolledBadges() {
+        const count = Object.keys(state.enrolledMap).length;
+        statusMetaEl.textContent = count === 1 ? '1 enrolled' : count + ' enrolled';
+        [desktopEnrolledBadge, mobileEnrolledBadge].forEach(function (badge) {
+          badge.textContent = String(count);
+          if (count > 0) {
+            badge.classList.remove('is-empty');
+          } else {
+            badge.classList.add('is-empty');
+          }
+        });
+      }
+
+      function renderModalBody(course) {
+        const classrooms = getClassroomsForCourse(course);
+        modalBody.replaceChildren();
+
+        if (classrooms.length === 0) {
+          const pct = computeRealProgress(course);
+          const msg = document.createElement('p');
+          msg.className = 'modal-empty';
+          msg.textContent = 'No classroom modules published yet. Schedule progress: ' + pct + '%.';
+          modalBody.appendChild(msg);
+          return;
+        }
+
+        const completedIds = new Set(Array.isArray(course.completedIds) ? course.completedIds : []);
+
+        classrooms.forEach(function (mod) {
+          const label = document.createElement('label');
+          label.className = 'module-item';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'module-check';
+          checkbox.checked = completedIds.has(mod.id);
+          checkbox.addEventListener('change', function () {
+            const target = state.enrolledMap[String(course.id)];
+            if (!target) return;
+            const list = Array.isArray(target.completedIds) ? target.completedIds.slice() : [];
+            const idx = list.indexOf(mod.id);
+            if (checkbox.checked && idx === -1) {
+              list.push(mod.id);
+            } else if (!checkbox.checked && idx !== -1) {
+              list.splice(idx, 1);
+            }
+            target.completedIds = list;
+            saveEnrolledToStorage();
+            updateProgressButtonUI(course.id);
+          });
+
+          const info = document.createElement('div');
+          info.className = 'module-info';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'module-name';
+          nameEl.textContent = mod.name;
+
+          const parts = [];
+          if (mod.video > 0) parts.push(mod.video + ' videos');
+          if (mod.note > 0) parts.push(mod.note + ' notes');
+
+          info.appendChild(nameEl);
+          if (parts.length > 0) {
+            const metaEl = document.createElement('span');
+            metaEl.className = 'module-meta';
+            metaEl.textContent = parts.join(' · ');
+            info.appendChild(metaEl);
+          }
+
+          label.append(checkbox, info);
+          modalBody.appendChild(label);
+        });
+      }
+
+      async function openLearningModal(course) {
+        state.activeCourseId = String(course.id);
+        modalCourseTitle.textContent = course.title;
+        modalOpenKgsLink.href = getExploreUrl(course);
+
+        if (!state.detailsCache[course.slug]) {
+          const loadingMsg = document.createElement('p');
+          loadingMsg.className = 'modal-empty';
+          loadingMsg.textContent = 'Loading modules...';
+          modalBody.replaceChildren(loadingMsg);
+        } else {
+          renderModalBody(course);
+        }
+
+        learningModal.classList.add('is-open');
+        await fetchCourseDetail(course);
+        if (state.activeCourseId === String(course.id)) {
+          renderModalBody(course);
+        }
+      }
+
+      function closeLearningModal() {
+        learningModal.classList.remove('is-open');
+        state.activeCourseId = null;
+      }
+
+      modalCloseBtn.addEventListener('click', closeLearningModal);
+      learningModal.addEventListener('click', function (event) {
+        if (event.target === learningModal) {
+          closeLearningModal();
+        }
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && learningModal.classList.contains('is-open')) {
+          closeLearningModal();
+        }
+      });
+
+      modalRemoveBtn.addEventListener('click', function () {
+        if (!state.activeCourseId) return;
+        delete state.enrolledMap[state.activeCourseId];
+        saveEnrolledToStorage();
+        closeLearningModal();
+        renderEnrolledCourses();
+      });
+
+      function createProgressButton(course) {
+        const pct = computeRealProgress(course);
+        const btn = document.createElement('a');
+        btn.className = 'progress-btn';
+        btn.href = 'course-details.html?id=' + encodeURIComponent(course.id) +
+          (course.slug ? '&slug=' + encodeURIComponent(course.slug) : '');
+        btn.style.setProperty('--progress', pct + '%');
+        btn.setAttribute('aria-label', 'Continue Learning ' + course.title + ', ' + pct + ' percent');
+
+        const baseLayer = document.createElement('span');
+        baseLayer.className = 'progress-layer progress-layer-base';
+        const baseText = document.createElement('span');
+        baseText.textContent = 'Continue Learning';
+        const basePct = document.createElement('span');
+        basePct.className = 'progress-pct';
+        basePct.textContent = pct + '%';
+        baseLayer.append(baseText, basePct);
+
+        const fillLayer = document.createElement('span');
+        fillLayer.className = 'progress-layer progress-layer-fill';
+        fillLayer.setAttribute('aria-hidden', 'true');
+        const fillText = document.createElement('span');
+        fillText.textContent = 'Continue Learning';
+        const fillPct = document.createElement('span');
+        fillPct.className = 'progress-pct';
+        fillPct.textContent = pct + '%';
+        fillLayer.append(fillText, fillPct);
+
+        btn.append(baseLayer, fillLayer);
+
+        state.progressButtons.set(String(course.id), btn);
+        return btn;
+      }
+
+      function createCourseCard(course) {
+        const card = document.createElement('article');
+        card.className = 'course-card';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb-wrap';
+
+        const imgObj = course.image || {};
+        const candidates = [
+          safeImageUrl(imgObj.large),
+          safeImageUrl(imgObj.medium),
+          safeImageUrl(imgObj.small),
+          safeImageUrl(imgObj.thumb)
+        ].filter(Boolean);
+
+        if (candidates.length > 0) {
+          let fallbackIndex = 0;
+          const img = document.createElement('img');
+          img.className = 'thumb-img';
+          img.src = candidates[0];
+          img.alt = course.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', function () {
+            fallbackIndex += 1;
+            if (fallbackIndex < candidates.length) {
+              img.src = candidates[fallbackIndex];
+            } else {
+              const fallback = document.createElement('span');
+              fallback.className = 'thumb-fallback';
+              fallback.textContent = 'No preview';
+              thumbWrap.replaceChildren(fallback);
+            }
+          });
+          thumbWrap.appendChild(img);
+        } else {
+          const fallback = document.createElement('span');
+          fallback.className = 'thumb-fallback';
+          fallback.textContent = 'No preview';
+          thumbWrap.appendChild(fallback);
+        }
+
+        const title = document.createElement('h2');
+        title.className = 'course-title';
+        title.textContent = course.title;
+
+        const progressBtn = createProgressButton(course);
+
+        card.append(thumbWrap, title, progressBtn);
+        return card;
+      }
+
+      function renderEnrolledCourses() {
+        updateEnrolledBadges();
+        state.progressButtons.clear();
+
+        const enrolledList = Object.values(state.enrolledMap).sort(function (a, b) {
+          return new Date(b.enrolledAt || 0).getTime() - new Date(a.enrolledAt || 0).getTime();
+        });
+
+        if (enrolledList.length === 0) {
+          const panel = document.createElement('div');
+          panel.className = 'state-panel';
+
+          const msg = document.createElement('p');
+          msg.className = 'state-title';
+          msg.textContent = 'No enrolled courses yet.';
+
+          const browseLink = document.createElement('a');
+          browseLink.className = 'state-btn';
+          browseLink.href = 'courses.html';
+          browseLink.textContent = 'Browse Courses';
+
+          panel.append(msg, browseLink);
+          myCoursesContainer.replaceChildren(panel);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'courses-grid';
+        const fragment = document.createDocumentFragment();
+
+        enrolledList.forEach(function (course) {
+          fragment.appendChild(createCourseCard(course));
+          fetchCourseDetail(course);
+        });
+
+        grid.appendChild(fragment);
+        myCoursesContainer.replaceChildren(grid);
+      }
+
+      loadUserName();
+      loadEnrolledFromStorage();
+      loadDetailsCache();
+      renderEnrolledCourses();
+
+      function refreshProgressFromStorage() {
+        loadEnrolledFromStorage();
+        loadDetailsCache();
+        Object.keys(state.enrolledMap).forEach(function (id) {
+          updateProgressButtonUI(id);
+        });
+      }
+
+      window.addEventListener('pageshow', refreshProgressFromStorage);
+      window.addEventListener('storage', function (event) {
+        if (event.key === 'kgs_atlas_lecture_progress_v1' || event.key === ENROLLED_KEY) {
+          refreshProgressFromStorage();
+        }
+      });
+    })();
+  </script>
+  <script src="kgs-pwa.js"></script>
+</body>
+</html>

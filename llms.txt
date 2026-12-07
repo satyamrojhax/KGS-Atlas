@@ -1,0 +1,24 @@
+# KGS Atlas
+
+> KGS Atlas is a mobile-first learning app for KGS students. It brings courses, classroom lectures, video lessons, PDF notes, and progress tracking together in one installable web app.
+
+## Main pages
+
+- [KGS Atlas](https://kgsatlas.cc.cd/): Welcome and name-entry screen for new users.
+- [Dashboard](https://kgsatlas.cc.cd/dashboard.html): Personal learning overview with videos watched, PDFs opened, courses enrolled, and continue-learning shortcuts.
+- [Courses](https://kgsatlas.cc.cd/courses.html): Browse available courses and enroll.
+- [My Courses](https://kgsatlas.cc.cd/my-courses.html): View enrolled courses and learning progress.
+
+## Features
+
+- Track videos watched, PDFs opened, and courses enrolled.
+- Continue learning from where you left off.
+- Watch lectures and open class notes and DPP PDFs.
+- Install as a home-screen app with offline app-shell support.
+- Light and dark themes with a native-feeling mobile interface.
+
+## About
+
+- Creator: Satyam RojhaX
+- Contact: [Telegram](https://t.me/satyamrojha)
+- Technology: Static HTML, CSS, and JavaScript with a PWA manifest and service worker.

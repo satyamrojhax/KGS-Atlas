@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Courses — KGS Atlas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7270ff">
+  <meta name="application-name" content="KGS Atlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KGS Atlas">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kgs_atlas_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var name = localStorage.getItem('kgs_atlas_user_name');
+        if (!name || !name.trim()) {
+          window.location.replace('index.html');
+        }
+      } catch (e) {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --color-electric-violet: #7270ff;
+      --color-electric-violet-hover: #5e5cf0;
+      --color-deep-indigo: #2f2b4a;
+      --color-midnight-ink: #1c1a2c;
+      --color-slate: #4b5563;
+      --color-silver: #9ca3af;
+      --color-fog: #d9dbda;
+      --color-mist: #e5e7eb;
+      --color-paper: #ffffff;
+      --color-bone: #f9fafb;
+      --color-pebble: #f3f4f6;
+
+      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-tags: 9999px;
+      --radius-cards: 8px;
+      --radius-inputs: 8px;
+      --radius-buttons: 12px;
+      --radius-pills: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-deep-indigo: #f3f4f6;
+      --color-midnight-ink: #ffffff;
+      --color-slate: #a1a1b5;
+      --color-silver: #787792;
+      --color-fog: #3d395c;
+      --color-mist: #2d2a45;
+      --color-paper: #181625;
+      --color-bone: #211e33;
+      --color-pebble: #11101b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01" on, "cv11" on;
+      background-color: var(--color-pebble);
+      color: var(--color-deep-indigo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pills);
+      overflow: hidden;
+      border: 1px solid var(--color-mist);
+      background-color: #ffffff;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-pills);
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-buttons);
+      padding: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--color-deep-indigo);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--color-paper);
+      color: var(--color-electric-violet);
+      font-weight: 600;
+      border: 1px solid var(--color-mist);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .tab-badge.is-empty {
+      display: none;
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .user-greeting {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .user-greeting strong {
+      color: var(--color-deep-indigo);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    /* Header & Search Band */
+    .header-band {
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      padding: 32px 0;
+    }
+
+    .header-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.11;
+      letter-spacing: -1px;
+      color: var(--color-deep-indigo);
+    }
+
+    .accent {
+      color: var(--color-electric-violet);
+    }
+
+    .status-meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      letter-spacing: 0.01em;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--color-silver);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-inputs);
+      padding: 12px 40px 12px 44px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-deep-indigo);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--color-silver);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-electric-violet);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pills);
+      border: none;
+      background-color: var(--color-pebble);
+      color: var(--color-slate);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      color: var(--color-deep-indigo);
+      background-color: var(--color-mist);
+    }
+
+    /* Main Batches Grid */
+    .main-band {
+      padding: 32px 0 64px;
+    }
+
+    .batches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .batch-card {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.15s ease;
+    }
+
+    .batch-card:hover {
+      border-color: var(--color-fog);
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb-fallback {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-silver);
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-tags);
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.71;
+      letter-spacing: 0.3px;
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-slate);
+    }
+
+    .tag-live {
+      background-color: var(--color-paper);
+      color: var(--color-deep-indigo);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      flex-shrink: 0;
+    }
+
+    .tag-free {
+      background-color: var(--color-paper);
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+      font-weight: 600;
+    }
+
+    .batch-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.43;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .dates-box {
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .date-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .date-cell+.date-cell {
+      border-left: 1px solid var(--color-mist);
+      padding-left: 12px;
+    }
+
+    .date-label {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--color-silver);
+    }
+
+    .date-value {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--color-deep-indigo);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn-explore,
+    .btn-enroll {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-buttons);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-explore {
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      color: var(--color-deep-indigo);
+    }
+
+    .btn-explore:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .btn-enroll {
+      border: 1px solid var(--color-electric-violet);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+    }
+
+    .btn-enroll:hover {
+      background-color: var(--color-electric-violet-hover);
+      border-color: var(--color-electric-violet-hover);
+    }
+
+    .btn-enroll.is-enrolled {
+      background-color: var(--color-bone);
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .btn-enroll.is-enrolled:hover {
+      background-color: var(--color-paper);
+    }
+
+    .btn-explore:focus-visible,
+    .btn-enroll:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    /* Skeleton & State Panels */
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes bubbleBounce {
+      0%, 80%, 100% {
+        transform: scale(0.55);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .bubble-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .bubble-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bubble-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      animation: bubbleBounce 1s infinite ease-in-out both;
+    }
+
+    .bubble-dot:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    .bubble-dot:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+
+    .loading-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 20px;
+    }
+
+    .skeleton-block {
+      background-color: var(--color-bone);
+      border-radius: 4px;
+      animation: skeletonPulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .skeleton-tag {
+      width: 64px;
+      height: 24px;
+      border-radius: var(--radius-pills);
+    }
+
+    .skeleton-title {
+      width: 85%;
+      height: 22px;
+    }
+
+    .skeleton-dates {
+      width: 100%;
+      height: 56px;
+      border-radius: var(--radius-cards);
+    }
+
+    .skeleton-btn {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-buttons);
+    }
+
+    .state-panel {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .state-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    .state-btn {
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-buttons);
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .state-btn:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    /* Scroll Sentinel / Bottom Loader */
+    .scroll-status {
+      margin-top: 24px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .scroll-retry-btn {
+      border: 1px solid var(--color-electric-violet);
+      background-color: var(--color-paper);
+      color: var(--color-electric-violet);
+      border-radius: var(--radius-buttons);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--color-paper);
+      border-top: 1px solid var(--color-mist);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--color-slate);
+      font-size: 12px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .mobile-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-nav-btn.is-active {
+      color: var(--color-electric-violet);
+      font-weight: 600;
+    }
+
+    .mobile-nav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 10px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .mobile-nav-badge.is-empty {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+
+      .batches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .desktop-tabs {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .header-band {
+        padding: 24px 0;
+      }
+
+      h1 {
+        font-size: 32px;
+        letter-spacing: -0.8px;
+      }
+
+      .main-band {
+        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .batches-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      padding: 20px 0;
+      margin-top: 24px;
+    }
+
+    .site-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .site-footer strong {
+      color: var(--color-deep-indigo);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer {
+        margin-top: 16px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="kgs-pwa.css">
+</head>
+
+<body>
+  <div id="appSplash" role="status" aria-label="Loading KGS Atlas">
+    <div class="app-splash-logo">
+      <img src="icons/icon-512.png" alt="" width="132" height="132" fetchpriority="high" decoding="async">
+    </div>
+    <div class="app-splash-title">KGS Atlas</div>
+    <div class="app-splash-sub">Most Trusted Learning Platform</div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img id="brandLogoImg" class="brand-logo-img"
+            src="https://assets.khanglobalstudies.com/x/Images/logos/logo.avif?w=128&d=www.khanglobalstudies.com&q=100"
+            alt="KGS Atlas" width="32" height="32">
+        </span>
+        <span class="brand-name">KGS Atlas</span>
+      </a>
+
+      <nav class="desktop-tabs" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="courses.html" class="nav-tab is-active" aria-current="page">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Courses</span>
+        </a>
+        <a href="my-courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="4" y1="8" x2="7.5" y2="8" />
+            <line x1="4" y1="16" x2="7.5" y2="16" />
+            <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="8.5" y1="8" x2="12" y2="8" />
+            <line x1="8.5" y1="16" x2="12" y2="16" />
+            <g transform="rotate(-14 16 18)">
+              <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+              <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+              <line x1="13.5" y1="16" x2="17" y2="16" />
+            </g>
+          </svg>
+          <span>My Courses</span>
+          <span class="tab-badge is-empty" id="desktopEnrolledBadge">0</span>
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="user-greeting">Welcome, <strong id="userName">User</strong></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="header-band">
+    <div class="container header-stack">
+      <div class="header-top">
+        <h1>All <span class="accent">Courses</span></h1>
+        <span class="status-meta" id="statusMeta">Loading...</span>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search batches..."
+            aria-label="Search batches" autocomplete="off">
+          <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-band">
+    <div class="container">
+      <div id="batchesContainer"></div>
+      <div id="scrollSentinel" class="scroll-status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="mobile-nav-btn is-active" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Courses</span>
+    </a>
+    <a href="my-courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="4" y1="8" x2="7.5" y2="8" />
+        <line x1="4" y1="16" x2="7.5" y2="16" />
+        <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="8.5" y1="8" x2="12" y2="8" />
+        <line x1="8.5" y1="16" x2="12" y2="16" />
+        <g transform="rotate(-14 16 18)">
+          <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+          <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+          <line x1="13.5" y1="16" x2="17" y2="16" />
+        </g>
+      </svg>
+      <span>My Courses</span>
+      <span class="mobile-nav-badge is-empty" id="mobileEnrolledBadge">0</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://api.khanglobalstudies.com/v1/courses';
+      const CORS_PROXY = 'https://piewallah-proxy.satyamrojhax.workers.dev/?quest=';
+      const KGS_COURSE_URL = 'https://www.khanglobalstudies.com/courses/';
+      const USER_NAME_KEY = 'kgs_atlas_user_name';
+      const COURSES_CACHE_KEY = 'kgs_atlas_courses_v1';
+      const ENROLLED_KEY = 'kgs_atlas_enrolled_v1';
+      const THEME_KEY = 'kgs_atlas_theme';
+      const CACHE_TTL_MS = 10 * 60 * 1000;
+
+      const userNameEl = document.getElementById('userName');
+      const statusMetaEl = document.getElementById('statusMeta');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const batchesContainer = document.getElementById('batchesContainer');
+      const scrollSentinel = document.getElementById('scrollSentinel');
+      const themeToggle = document.getElementById('themeToggle');
+      const brandLogoImg = document.getElementById('brandLogoImg');
+      const desktopEnrolledBadge = document.getElementById('desktopEnrolledBadge');
+      const mobileEnrolledBadge = document.getElementById('mobileEnrolledBadge');
+
+      const dateFormatter = new Intl.DateTimeFormat('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Asia/Kolkata'
+      });
+
+      const state = {
+        displayedMaxPage: 1,
+        total: 0,
+        perPage: 50,
+        searchQuery: '',
+        isLoadingMore: false,
+        isSyncingAll: false,
+        hasMorePages: true,
+        loadMoreError: false,
+        offlineMode: false,
+        pages: {},
+        enrolledMap: {},
+        renderedIds: new Set(),
+        activeGrid: null
+      };
+
+      brandLogoImg.addEventListener('error', function () {
+        const wrap = brandLogoImg.parentElement;
+        if (!wrap) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'brand-logo-fallback';
+        fallback.textContent = 'K';
+        wrap.replaceChildren(fallback);
+      });
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) { }
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      function loadUserName() {
+        try {
+          const saved = localStorage.getItem(USER_NAME_KEY);
+          if (saved && saved.trim()) {
+            userNameEl.textContent = saved.trim();
+          }
+        } catch (err) { }
+      }
+
+      function loadEnrolledFromStorage() {
+        try {
+          const raw = localStorage.getItem(ENROLLED_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.enrolledMap = parsed;
+          }
+        } catch (err) { }
+      }
+
+      function saveEnrolledToStorage() {
+        try {
+          localStorage.setItem(ENROLLED_KEY, JSON.stringify(state.enrolledMap));
+        } catch (err) { }
+      }
+
+      function updateEnrolledBadges() {
+        const count = Object.keys(state.enrolledMap).length;
+        [desktopEnrolledBadge, mobileEnrolledBadge].forEach(function (badge) {
+          badge.textContent = String(count);
+          if (count > 0) {
+            badge.classList.remove('is-empty');
+          } else {
+            badge.classList.add('is-empty');
+          }
+        });
+      }
+
+      function enrollCourse(course, btnEl) {
+        const key = String(course.id);
+        if (!state.enrolledMap[key]) {
+          state.enrolledMap[key] = {
+            id: course.id,
+            title: course.title,
+            slug: course.slug,
+            is_free: course.is_free,
+            category_id: course.category_id,
+            start_at: course.start_at,
+            end_at: course.end_at,
+            image: course.image,
+            enrolledAt: new Date().toISOString(),
+            completedIds: []
+          };
+          saveEnrolledToStorage();
+          updateEnrolledBadges();
+        }
+
+        const enrolledLink = document.createElement('a');
+        enrolledLink.className = 'btn-enroll is-enrolled';
+        enrolledLink.href = 'my-courses.html';
+        enrolledLink.textContent = 'Enrolled';
+        btnEl.replaceWith(enrolledLink);
+      }
+
+      function normalizeCourse(raw) {
+        const img = raw && raw.image ? raw.image : {};
+        return {
+          id: raw.id,
+          title: raw.title || 'Untitled Batch',
+          slug: raw.slug || '',
+          is_free: Number(raw.is_free) === 1 ? 1 : 0,
+          price: raw.price || '0',
+          category_id: raw.category_id,
+          start_at: raw.start_at || null,
+          end_at: raw.end_at || null,
+          image: {
+            large: img.large || '',
+            medium: img.medium || '',
+            small: img.small || '',
+            thumb: img.thumb || ''
+          }
+        };
+      }
+
+      function loadCacheFromStorage() {
+        try {
+          const raw = localStorage.getItem(COURSES_CACHE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.pages) {
+            state.total = Number(parsed.total) || 0;
+            state.perPage = Number(parsed.perPage) || 50;
+            state.pages = parsed.pages;
+          }
+        } catch (err) { }
+      }
+
+      function saveCacheToStorage() {
+        const payload = {
+          total: state.total,
+          perPage: state.perPage,
+          pages: state.pages
+        };
+        try {
+          localStorage.setItem(COURSES_CACHE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          try {
+            const minimalPages = {};
+            if (state.pages[1]) minimalPages[1] = state.pages[1];
+            localStorage.setItem(
+              COURSES_CACHE_KEY,
+              JSON.stringify({
+                total: state.total,
+                perPage: state.perPage,
+                pages: minimalPages
+              })
+            );
+          } catch (nestedErr) { }
+        }
+      }
+
+      function isRecordedCourse(course) {
+        if (Number(course.category_id) === 3) return true;
+        const text = (course.title + ' ' + course.slug).toLowerCase();
+        return /\brecorded\b/.test(text);
+      }
+
+      function isFreeCourse(course) {
+        return Number(course.is_free) === 1;
+      }
+
+      function formatDate(isoString) {
+        if (!isoString) return '—';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return '—';
+        return dateFormatter.format(d);
+      }
+
+      function safeImageUrl(url) {
+        if (typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+      }
+
+      function getExploreUrl(course) {
+        let url = 'course-details.html?id=' + encodeURIComponent(course.id);
+        if (course.slug) {
+          url += '&slug=' + encodeURIComponent(course.slug);
+        }
+        return url;
+      }
+
+      function getTotalPages() {
+        if (!state.total || !state.perPage) return 1;
+        return Math.max(1, Math.ceil(state.total / state.perPage));
+      }
+
+      function getCoursesUpToPage(maxPage) {
+        const seen = new Set();
+        const combined = [];
+        for (let p = 1; p <= maxPage; p += 1) {
+          const entry = state.pages[p];
+          if (!entry || !Array.isArray(entry.results)) continue;
+          entry.results.forEach(function (course) {
+            if (!seen.has(course.id)) {
+              seen.add(course.id);
+              combined.push(course);
+            }
+          });
+        }
+        return combined;
+      }
+
+      function getAllCachedCourses() {
+        const seen = new Set();
+        const combined = [];
+        const pageNumbers = Object.keys(state.pages)
+          .map(Number)
+          .sort(function (a, b) { return a - b; });
+
+        pageNumbers.forEach(function (pageNum) {
+          const entry = state.pages[pageNum];
+          if (!entry || !Array.isArray(entry.results)) return;
+          entry.results.forEach(function (course) {
+            if (!seen.has(course.id)) {
+              seen.add(course.id);
+              combined.push(course);
+            }
+          });
+        });
+
+        return combined;
+      }
+
+      async function fetchJsonWithCorsFallback(url) {
+        try {
+          const response = await fetch(url);
+          if (response.ok) {
+            return await response.json();
+          }
+        } catch (err) {
+          // CORS or network error: fall back to proxy
+        }
+        const proxyResponse = await fetch(CORS_PROXY + encodeURIComponent(url));
+        if (!proxyResponse.ok) {
+          throw new Error('Failed to load via proxy: ' + proxyResponse.status);
+        }
+        return await proxyResponse.json();
+      }
+
+      async function fetchPage(pageNumber) {
+        const data = await fetchJsonWithCorsFallback(API_BASE + '?page=' + encodeURIComponent(pageNumber));
+        const rawResults = Array.isArray(data.results) ? data.results : [];
+        const normalized = rawResults.map(normalizeCourse);
+
+        if (typeof data.total === 'number' && data.total > 0) {
+          state.total = data.total;
+        }
+        if (pageNumber === 1 && normalized.length > 0) {
+          state.perPage = normalized.length;
+        }
+
+        state.pages[pageNumber] = {
+          fetchedAt: Date.now(),
+          results: normalized
+        };
+        state.offlineMode = false;
+        saveCacheToStorage();
+
+        return normalized;
+      }
+
+      async function syncRemainingPagesForSearch() {
+        if (state.isSyncingAll) return;
+
+        if (state.pages[1]) {
+          const totalPagesCheck = getTotalPages();
+          let hasMissing = false;
+          for (let p = 1; p <= totalPagesCheck; p += 1) {
+            if (!state.pages[p]) {
+              hasMissing = true;
+              break;
+            }
+          }
+          if (!hasMissing) return;
+        }
+
+        state.isSyncingAll = true;
+        renderStatus();
+
+        try {
+          if (!state.pages[1]) {
+            await fetchPage(1).catch(function () {
+              return null;
+            });
+          }
+
+          const totalPages = getTotalPages();
+          const missingPages = [];
+
+          for (let p = 1; p <= totalPages; p += 1) {
+            if (!state.pages[p]) {
+              missingPages.push(p);
+            }
+          }
+
+          if (missingPages.length > 0) {
+            await Promise.all(
+              missingPages.map(function (pageNum) {
+                return fetchPage(pageNum).catch(function () {
+                  return null;
+                });
+              })
+            );
+          }
+        } finally {
+          state.isSyncingAll = false;
+          if (state.searchQuery.trim()) {
+            renderSearchResults();
+          } else {
+            renderStatus();
+          }
+        }
+      }
+
+      function createBubbleLoader(labelText) {
+        const wrap = document.createElement('div');
+        wrap.className = 'bubble-loader';
+        wrap.setAttribute('role', 'status');
+        wrap.setAttribute('aria-live', 'polite');
+
+        const dots = document.createElement('span');
+        dots.className = 'bubble-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 3; i += 1) {
+          const dot = document.createElement('span');
+          dot.className = 'bubble-dot';
+          dots.appendChild(dot);
+        }
+
+        const label = document.createElement('span');
+        label.textContent = labelText || 'Loading...';
+        wrap.append(dots, label);
+        return wrap;
+      }
+
+      function renderSkeletons() {
+        const banner = document.createElement('div');
+        banner.className = 'loading-banner';
+        banner.appendChild(createBubbleLoader('Loading batches...'));
+
+        const grid = document.createElement('div');
+        grid.className = 'batches-grid';
+
+        for (let i = 0; i < 6; i += 1) {
+          const card = document.createElement('div');
+          card.className = 'batch-card';
+          card.setAttribute('aria-hidden', 'true');
+
+          const thumb = document.createElement('div');
+          thumb.className = 'skeleton-block skeleton-thumb';
+
+          const tag = document.createElement('div');
+          tag.className = 'skeleton-block skeleton-tag';
+
+          const title = document.createElement('div');
+          title.className = 'skeleton-block skeleton-title';
+
+          const dates = document.createElement('div');
+          dates.className = 'skeleton-block skeleton-dates';
+
+          const btn = document.createElement('div');
+          btn.className = 'skeleton-block skeleton-btn';
+
+          card.append(thumb, tag, title, dates, btn);
+          grid.appendChild(card);
+        }
+
+        state.activeGrid = null;
+        state.renderedIds.clear();
+        batchesContainer.replaceChildren(banner, grid);
+        scrollSentinel.replaceChildren();
+      }
+
+      function createBatchCard(course) {
+        const card = document.createElement('article');
+        card.className = 'batch-card';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb-wrap';
+
+        const candidates = [
+          safeImageUrl(course.image.large),
+          safeImageUrl(course.image.medium),
+          safeImageUrl(course.image.small),
+          safeImageUrl(course.image.thumb)
+        ].filter(Boolean);
+
+        if (candidates.length > 0) {
+          let fallbackIndex = 0;
+          const img = document.createElement('img');
+          img.className = 'thumb-img';
+          img.src = candidates[0];
+          img.alt = course.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', function () {
+            fallbackIndex += 1;
+            if (fallbackIndex < candidates.length) {
+              img.src = candidates[fallbackIndex];
+            } else {
+              const fallback = document.createElement('span');
+              fallback.className = 'thumb-fallback';
+              fallback.textContent = 'No preview';
+              thumbWrap.replaceChildren(fallback);
+            }
+          });
+          thumbWrap.appendChild(img);
+        } else {
+          const fallback = document.createElement('span');
+          fallback.className = 'thumb-fallback';
+          fallback.textContent = 'No preview';
+          thumbWrap.appendChild(fallback);
+        }
+
+        const tagsRow = document.createElement('div');
+        tagsRow.className = 'tags-row';
+
+        const modeTag = document.createElement('span');
+        const recorded = isRecordedCourse(course);
+        if (recorded) {
+          modeTag.className = 'tag';
+          modeTag.textContent = 'Recorded';
+        } else {
+          modeTag.className = 'tag tag-live';
+          const dot = document.createElement('span');
+          dot.className = 'tag-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          modeTag.appendChild(dot);
+          modeTag.appendChild(document.createTextNode('Live'));
+        }
+        tagsRow.appendChild(modeTag);
+
+        if (isFreeCourse(course)) {
+          const freeTag = document.createElement('span');
+          freeTag.className = 'tag tag-free';
+          freeTag.textContent = 'FREE';
+          tagsRow.appendChild(freeTag);
+        }
+
+        const title = document.createElement('h2');
+        title.className = 'batch-title';
+        title.textContent = course.title;
+
+        const datesBox = document.createElement('div');
+        datesBox.className = 'dates-box';
+
+        const startCell = document.createElement('div');
+        startCell.className = 'date-cell';
+        const startLabel = document.createElement('span');
+        startLabel.className = 'date-label';
+        startLabel.textContent = 'Start';
+        const startValue = document.createElement('span');
+        startValue.className = 'date-value';
+        startValue.textContent = formatDate(course.start_at);
+        startCell.append(startLabel, startValue);
+
+        const endCell = document.createElement('div');
+        endCell.className = 'date-cell';
+        const endLabel = document.createElement('span');
+        endLabel.className = 'date-label';
+        endLabel.textContent = 'End';
+        const endValue = document.createElement('span');
+        endValue.className = 'date-value';
+        endValue.textContent = formatDate(course.end_at);
+        endCell.append(endLabel, endValue);
+
+        datesBox.append(startCell, endCell);
+
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'card-actions';
+
+        const exploreLink = document.createElement('a');
+        exploreLink.className = 'btn-explore';
+        exploreLink.href = getExploreUrl(course);
+        exploreLink.textContent = 'Explore';
+
+        let enrollEl;
+        if (state.enrolledMap[String(course.id)]) {
+          enrollEl = document.createElement('a');
+          enrollEl.className = 'btn-enroll is-enrolled';
+          enrollEl.href = 'my-courses.html';
+          enrollEl.textContent = 'Enrolled';
+        } else {
+          enrollEl = document.createElement('button');
+          enrollEl.type = 'button';
+          enrollEl.className = 'btn-enroll';
+          enrollEl.textContent = 'Enroll Now';
+          enrollEl.addEventListener('click', function () {
+            enrollCourse(course, enrollEl);
+          });
+        }
+
+        actionsRow.append(exploreLink, enrollEl);
+        card.append(thumbWrap, tagsRow, title, datesBox, actionsRow);
+        return card;
+      }
+
+      function renderStatePanel(message, buttonLabel, onClick) {
+        const panel = document.createElement('div');
+        panel.className = 'state-panel';
+
+        const title = document.createElement('p');
+        title.className = 'state-title';
+        title.textContent = message;
+        panel.appendChild(title);
+
+        if (buttonLabel && onClick) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'state-btn';
+          btn.textContent = buttonLabel;
+          btn.addEventListener('click', onClick);
+          panel.appendChild(btn);
+        }
+
+        state.activeGrid = null;
+        state.renderedIds.clear();
+        batchesContainer.replaceChildren(panel);
+      }
+
+      function renderScrollSentinel() {
+        scrollSentinel.replaceChildren();
+        if (state.searchQuery.trim()) return;
+
+        if (state.isLoadingMore) {
+          scrollSentinel.appendChild(createBubbleLoader('Loading more batches...'));
+          return;
+        }
+
+        if (state.loadMoreError) {
+          const msg = document.createElement('span');
+          msg.textContent = 'Unable to load more batches.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-retry-btn';
+          btn.textContent = 'Retry';
+          btn.addEventListener('click', function () {
+            state.loadMoreError = false;
+            loadNextPage();
+          });
+          scrollSentinel.append(msg, btn);
+          return;
+        }
+
+        if (!state.hasMorePages && state.renderedIds.size > 0) {
+          scrollSentinel.textContent = 'All ' + state.renderedIds.size + ' batches loaded';
+        }
+      }
+
+      function renderStatus(displayedCount) {
+        const query = state.searchQuery.trim();
+        if (query) {
+          const suffix = state.isSyncingAll ? ' (syncing...)' : '';
+          statusMetaEl.textContent = (displayedCount || 0) + ' matching' + suffix;
+          return;
+        }
+
+        const shown = state.renderedIds.size;
+        const totalText = state.total ? shown + ' of ' + state.total + ' batches' : shown + ' batches';
+        const cacheNote = state.offlineMode ? ' · Saved on device' : '';
+        statusMetaEl.textContent = totalText + cacheNote;
+      }
+
+      function renderFullList(courses) {
+        if (!courses || courses.length === 0) {
+          if (state.searchQuery.trim()) {
+            renderStatePanel('No matching batches found.', 'Clear search', function () {
+              searchInput.value = '';
+              state.searchQuery = '';
+              clearSearchBtn.classList.remove('visible');
+              restoreScrolledList();
+            });
+          } else {
+            renderStatePanel('No batches available.', 'Retry', function () {
+              initInitialLoad(true);
+            });
+          }
+          renderStatus(0);
+          renderScrollSentinel();
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'batches-grid';
+        const fragment = document.createDocumentFragment();
+        state.renderedIds.clear();
+
+        courses.forEach(function (course) {
+          if (!state.renderedIds.has(course.id)) {
+            state.renderedIds.add(course.id);
+            fragment.appendChild(createBatchCard(course));
+          }
+        });
+
+        grid.appendChild(fragment);
+        state.activeGrid = grid;
+        batchesContainer.replaceChildren(grid);
+        renderStatus(state.renderedIds.size);
+        renderScrollSentinel();
+      }
+
+      function appendCoursesToGrid(courses) {
+        if (!courses || courses.length === 0) return;
+
+        if (!state.activeGrid) {
+          renderFullList(courses);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        let added = 0;
+
+        courses.forEach(function (course) {
+          if (!state.renderedIds.has(course.id)) {
+            state.renderedIds.add(course.id);
+            fragment.appendChild(createBatchCard(course));
+            added += 1;
+          }
+        });
+
+        if (added > 0) {
+          state.activeGrid.appendChild(fragment);
+        }
+        renderStatus(state.renderedIds.size);
+      }
+
+      function filterCourses(query) {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const all = getAllCachedCourses();
+        return all.filter(function (course) {
+          const title = (course.title || '').toLowerCase();
+          const slug = (course.slug || '').toLowerCase();
+          const mode = isRecordedCourse(course) ? 'recorded' : 'live';
+          const freeTag = isFreeCourse(course) ? 'free' : '';
+          const searchable = title + ' ' + slug + ' ' + mode + (freeTag ? ' ' + freeTag : '');
+          return tokens.every(function (token) {
+            return searchable.indexOf(token) !== -1;
+          });
+        });
+      }
+
+      function renderSearchResults() {
+        const query = state.searchQuery.trim();
+        if (!query) return;
+        const matches = filterCourses(query);
+        renderFullList(matches);
+      }
+
+      function restoreScrolledList() {
+        const courses = getCoursesUpToPage(state.displayedMaxPage);
+        state.hasMorePages = state.displayedMaxPage < getTotalPages();
+        renderFullList(courses);
+        checkSentinelNearViewport();
+      }
+
+      function checkSentinelNearViewport() {
+        if (state.searchQuery.trim() || state.isLoadingMore || !state.hasMorePages) return;
+        const rect = scrollSentinel.getBoundingClientRect();
+        if (rect.top <= window.innerHeight + 350) {
+          loadNextPage();
+        }
+      }
+
+      async function loadNextPage() {
+        if (state.searchQuery.trim() || state.isLoadingMore || !state.hasMorePages || state.loadMoreError) {
+          return;
+        }
+
+        const nextPage = state.displayedMaxPage + 1;
+        const totalPages = getTotalPages();
+        if (state.total > 0 && nextPage > totalPages) {
+          state.hasMorePages = false;
+          renderScrollSentinel();
+          return;
+        }
+
+        const cached = state.pages[nextPage];
+        const hasCached = cached && Array.isArray(cached.results) && cached.results.length > 0;
+
+        if (hasCached) {
+          state.displayedMaxPage = nextPage;
+          state.hasMorePages = nextPage < getTotalPages();
+          appendCoursesToGrid(cached.results);
+          renderScrollSentinel();
+          checkSentinelNearViewport();
+          return;
+        }
+
+        state.isLoadingMore = true;
+        renderScrollSentinel();
+
+        try {
+          const results = await fetchPage(nextPage);
+          state.displayedMaxPage = nextPage;
+          if (results.length === 0 || nextPage >= getTotalPages()) {
+            state.hasMorePages = false;
+          }
+          if (!state.searchQuery.trim()) {
+            appendCoursesToGrid(results);
+          }
+        } catch (err) {
+          state.offlineMode = true;
+          state.loadMoreError = true;
+          renderStatus(state.renderedIds.size);
+        } finally {
+          state.isLoadingMore = false;
+          renderScrollSentinel();
+          if (!state.loadMoreError) {
+            checkSentinelNearViewport();
+          }
+        }
+      }
+
+      async function initInitialLoad(forceRefresh) {
+        state.displayedMaxPage = 1;
+        state.hasMorePages = true;
+        state.loadMoreError = false;
+
+        const cached = state.pages[1];
+        const hasCached = cached && Array.isArray(cached.results) && cached.results.length > 0;
+
+        if (hasCached && !forceRefresh) {
+          state.hasMorePages = 1 < getTotalPages();
+          renderFullList(cached.results);
+          checkSentinelNearViewport();
+          return;
+        }
+
+        renderSkeletons();
+
+        try {
+          const results = await fetchPage(1);
+          state.hasMorePages = 1 < getTotalPages();
+          if (!state.searchQuery.trim() && state.displayedMaxPage === 1) {
+            renderFullList(results);
+          }
+        } catch (err) {
+          state.offlineMode = true;
+          if (hasCached) {
+            renderFullList(cached.results);
+          } else {
+            renderStatePanel('Unable to load batches.', 'Retry', function () {
+              initInitialLoad(true);
+            });
+            statusMetaEl.textContent = 'Offline';
+          }
+        }
+
+        checkSentinelNearViewport();
+      }
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            loadNextPage();
+          }
+        },
+        { rootMargin: '350px 0px' }
+      );
+      observer.observe(scrollSentinel);
+
+      let scrollTicking = false;
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          window.requestAnimationFrame(function () {
+            scrollTicking = false;
+            checkSentinelNearViewport();
+          });
+        },
+        { passive: true }
+      );
+
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = searchInput.value;
+        if (state.searchQuery.trim()) {
+          clearSearchBtn.classList.add('visible');
+          syncRemainingPagesForSearch();
+          renderSearchResults();
+        } else {
+          clearSearchBtn.classList.remove('visible');
+          restoreScrolledList();
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearSearchBtn.classList.remove('visible');
+        restoreScrolledList();
+        searchInput.focus();
+      });
+
+      loadUserName();
+      loadEnrolledFromStorage();
+      updateEnrolledBadges();
+      loadCacheFromStorage();
+      initInitialLoad(false);
+    })();
+  </script>
+  <script src="kgs-pwa.js"></script>
+</body>
+
+</html>

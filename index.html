@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Welcome — KGS Atlas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7270ff">
+  <meta name="application-name" content="KGS Atlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KGS Atlas">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kgs_atlas_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-electric-violet: #7270ff;
+      --color-electric-violet-hover: #5e5cf0;
+      --color-deep-indigo: #2f2b4a;
+      --color-midnight-ink: #1c1a2c;
+      --color-slate: #4b5563;
+      --color-silver: #9ca3af;
+      --color-fog: #d9dbda;
+      --color-mist: #e5e7eb;
+      --color-paper: #ffffff;
+      --color-bone: #f9fafb;
+      --color-pebble: #f3f4f6;
+
+      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-cards: 8px;
+      --radius-inputs: 8px;
+      --radius-buttons: 12px;
+      --radius-pills: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-deep-indigo: #f3f4f6;
+      --color-midnight-ink: #ffffff;
+      --color-slate: #a1a1b5;
+      --color-silver: #787792;
+      --color-fog: #3d395c;
+      --color-mist: #2d2a45;
+      --color-paper: #181625;
+      --color-bone: #211e33;
+      --color-pebble: #11101b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01" on, "cv11" on;
+      background-color: var(--color-pebble);
+      color: var(--color-deep-indigo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 100dvh;
+      padding: 24px 16px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pills);
+      overflow: hidden;
+      border: 1px solid var(--color-mist);
+      background-color: #ffffff;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-pills);
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+      letter-spacing: 0.01em;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    .heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.11;
+      letter-spacing: -0.9px;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .accent {
+      color: var(--color-electric-violet);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-slate);
+    }
+
+    .welcome-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .name-input {
+      width: 100%;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-inputs);
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-deep-indigo);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .name-input::placeholder {
+      color: var(--color-silver);
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--color-electric-violet);
+    }
+
+    .name-input.is-invalid {
+      border-color: var(--color-electric-violet);
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-slate);
+      min-height: 20px;
+      display: none;
+    }
+
+    .field-hint.visible {
+      display: block;
+    }
+
+    .continue-btn {
+      width: 100%;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-buttons);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .continue-btn:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    .continue-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .welcome-card {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 30px;
+        letter-spacing: -0.75px;
+      }
+    }
+
+    /* Site Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 440px;
+      border-top: 1px solid var(--color-mist);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .site-footer strong {
+      color: var(--color-deep-indigo);
+      font-weight: 700;
+    }
+  </style>
+  <link rel="stylesheet" href="kgs-pwa.css">
+</head>
+<body>
+  <div id="appSplash" role="status" aria-label="Loading KGS Atlas">
+    <div class="app-splash-logo">
+      <img src="icons/icon-512.png" alt="" width="132" height="132" fetchpriority="high" decoding="async">
+    </div>
+    <div class="app-splash-title">KGS Atlas</div>
+    <div class="app-splash-sub">Most Trusted Learning Platform</div>
+  </div>
+  <main class="welcome-card">
+    <div class="card-top">
+      <div class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="https://assets.khanglobalstudies.com/x/Images/logos/logo.avif?w=128&d=www.khanglobalstudies.com&q=100"
+            alt="KGS Atlas"
+            width="44"
+            height="44"
+          >
+        </span>
+        <span class="brand-name">KGS Atlas</span>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="heading-group">
+      <h1>Welcome <span class="accent" id="greetingName">User</span>...</h1>
+      <p class="subtitle">Continue</p>
+    </div>
+
+    <form class="welcome-form" id="welcomeForm" novalidate>
+      <div class="field-group">
+        <input
+          id="nameInput"
+          class="name-input"
+          type="text"
+          name="name"
+          placeholder="Enter your name.."
+          autocomplete="name"
+          maxlength="60"
+          aria-label="Enter your name"
+          required
+        >
+        <p class="field-hint" id="fieldHint" role="alert">Please enter your name.</p>
+      </div>
+
+      <button type="submit" class="continue-btn" id="continueBtn">Continue</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_NAME_KEY = 'kgs_atlas_user_name';
+      const STORAGE_USER_KEY = 'kgs_atlas_user';
+      const THEME_KEY = 'kgs_atlas_theme';
+
+      const form = document.getElementById('welcomeForm');
+      const nameInput = document.getElementById('nameInput');
+      const greetingName = document.getElementById('greetingName');
+      const fieldHint = document.getElementById('fieldHint');
+      const themeToggle = document.getElementById('themeToggle');
+      const brandLogoImg = document.getElementById('brandLogoImg');
+
+      brandLogoImg.addEventListener('error', function () {
+        const wrap = brandLogoImg.parentElement;
+        if (!wrap) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'brand-logo-fallback';
+        fallback.textContent = 'K';
+        wrap.replaceChildren(fallback);
+      });
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) {}
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      function updateGreeting(value) {
+        const cleaned = value.trim();
+        greetingName.textContent = cleaned || 'User';
+      }
+
+      function loadSavedName() {
+        try {
+          const saved = localStorage.getItem(STORAGE_NAME_KEY);
+          if (saved && saved.trim()) {
+            nameInput.value = saved.trim();
+            updateGreeting(saved);
+          }
+        } catch (err) {}
+      }
+
+      function saveUserName(name) {
+        try {
+          localStorage.setItem(STORAGE_NAME_KEY, name);
+          localStorage.setItem(
+            STORAGE_USER_KEY,
+            JSON.stringify({
+              name: name,
+              updatedAt: new Date().toISOString()
+            })
+          );
+        } catch (err) {}
+      }
+
+      nameInput.addEventListener('input', function () {
+        updateGreeting(nameInput.value);
+        if (nameInput.value.trim()) {
+          nameInput.classList.remove('is-invalid');
+          fieldHint.classList.remove('visible');
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const trimmedName = nameInput.value.trim();
+
+        if (!trimmedName) {
+          nameInput.classList.add('is-invalid');
+          fieldHint.classList.add('visible');
+          nameInput.focus();
+          return;
+        }
+
+        saveUserName(trimmedName);
+        window.location.href = 'dashboard.html';
+      });
+
+      loadSavedName();
+    })();
+  </script>
+  <script src="kgs-pwa.js"></script>
+</body>
+</html>

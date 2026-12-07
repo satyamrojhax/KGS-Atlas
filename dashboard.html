@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dashboard — KGS Atlas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7270ff">
+  <meta name="application-name" content="KGS Atlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KGS Atlas">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kgs_atlas_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var name = localStorage.getItem('kgs_atlas_user_name');
+        if (!name || !name.trim()) {
+          window.location.replace('index.html');
+        }
+      } catch (e) {
+        window.location.replace('index.html');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-electric-violet: #7270ff;
+      --color-electric-violet-hover: #5e5cf0;
+      --color-deep-indigo: #2f2b4a;
+      --color-midnight-ink: #1c1a2c;
+      --color-slate: #4b5563;
+      --color-silver: #9ca3af;
+      --color-fog: #d9dbda;
+      --color-mist: #e5e7eb;
+      --color-paper: #ffffff;
+      --color-bone: #f9fafb;
+      --color-pebble: #f3f4f6;
+
+      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-cards: 8px;
+      --radius-inputs: 8px;
+      --radius-buttons: 12px;
+      --radius-pills: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-deep-indigo: #f3f4f6;
+      --color-midnight-ink: #ffffff;
+      --color-slate: #a1a1b5;
+      --color-silver: #787792;
+      --color-fog: #3d395c;
+      --color-mist: #2d2a45;
+      --color-paper: #181625;
+      --color-bone: #211e33;
+      --color-pebble: #11101b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01" on, "cv11" on;
+      background-color: var(--color-pebble);
+      color: var(--color-deep-indigo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pills);
+      overflow: hidden;
+      border: 1px solid var(--color-mist);
+      background-color: #ffffff;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-pills);
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--color-bone);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-buttons);
+      padding: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--color-deep-indigo);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--color-paper);
+      color: var(--color-electric-violet);
+      font-weight: 600;
+      border: 1px solid var(--color-mist);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .tab-badge.is-empty {
+      display: none;
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .user-greeting {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .user-greeting strong {
+      color: var(--color-deep-indigo);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      border: 1px solid var(--color-mist);
+      background-color: var(--color-bone);
+      color: var(--color-deep-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--color-electric-violet);
+      color: var(--color-electric-violet);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--color-electric-violet);
+      outline-offset: 2px;
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    /* Header Band */
+    .header-band {
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-mist);
+      padding: 32px 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.11;
+      letter-spacing: -1px;
+      color: var(--color-deep-indigo);
+    }
+
+    .header-sub {
+      margin: 8px 0 0;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--color-slate);
+    }
+
+    .header-sub strong {
+      color: var(--color-deep-indigo);
+      font-weight: 600;
+    }
+
+    .status-meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    /* Main */
+    .main-band {
+      padding: 32px 0 64px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(114, 112, 255, 0.12);
+      color: var(--color-electric-violet);
+    }
+
+    .stat-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--color-deep-indigo);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    /* Sections */
+    .dashboard-section {
+      margin-top: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--color-deep-indigo);
+    }
+
+    .section-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-electric-violet);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .section-link:hover {
+      color: var(--color-electric-violet-hover);
+    }
+
+    /* Continue learning */
+    .continue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .continue-card {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .continue-thumb {
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-bone);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .continue-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .continue-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-electric-violet);
+      background-color: var(--color-bone);
+    }
+
+    .continue-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .continue-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--color-deep-indigo);
+      word-break: break-word;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-mist);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+    }
+
+    .continue-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .continue-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-electric-violet);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .continue-link:hover {
+      color: var(--color-electric-violet-hover);
+    }
+
+    /* Recent list */
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 12px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .recent-item:hover {
+      border-color: var(--color-electric-violet);
+    }
+
+    .recent-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-bone);
+      color: var(--color-electric-violet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .recent-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .recent-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-deep-indigo);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-sub {
+      font-size: 12px;
+      color: var(--color-slate);
+    }
+
+    .recent-arrow {
+      color: var(--color-silver);
+      flex-shrink: 0;
+    }
+
+    /* Empty states */
+    .empty-card {
+      background-color: var(--color-paper);
+      border: 1px dashed var(--color-mist);
+      border-radius: var(--radius-cards);
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-slate);
+    }
+
+    .empty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-buttons);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .empty-btn:hover {
+      background-color: var(--color-electric-violet-hover);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: calc(64px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--color-paper);
+      border-top: 1px solid var(--color-mist);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--color-slate);
+      font-size: 12px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .mobile-nav-btn.is-active {
+      color: var(--color-electric-violet);
+      font-weight: 600;
+    }
+
+    .mobile-nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-nav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 10px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pills);
+      background-color: var(--color-electric-violet);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .mobile-nav-badge.is-empty {
+      display: none;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-mist);
+      background-color: var(--color-paper);
+      padding: 20px 0;
+      margin-top: 24px;
+    }
+
+    .site-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-slate);
+    }
+
+    .site-footer strong {
+      color: var(--color-deep-indigo);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .user-greeting {
+        display: none;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .continue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .desktop-tabs {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+
+      .main-band {
+        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .header-band {
+        padding: 24px 0;
+      }
+
+      h1 {
+        font-size: 32px;
+        letter-spacing: -0.8px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-value {
+        font-size: 26px;
+      }
+
+      .continue-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head h2 {
+        font-size: 18px;
+      }
+
+      .site-footer {
+        margin-top: 16px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="kgs-pwa.css">
+</head>
+<body>
+  <div id="appSplash" role="status" aria-label="Loading KGS Atlas">
+    <div class="app-splash-logo">
+      <img src="icons/icon-512.png" alt="" width="132" height="132" fetchpriority="high" decoding="async">
+    </div>
+    <div class="app-splash-title">KGS Atlas</div>
+    <div class="app-splash-sub">Most Trusted Learning Platform</div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            class="brand-logo-img"
+            src="https://assets.khanglobalstudies.com/x/Images/logos/logo.avif?w=128&d=www.khanglobalstudies.com&q=100"
+            alt="KGS Atlas"
+            width="32"
+            height="32"
+          >
+        </span>
+        <span class="brand-name">KGS Atlas</span>
+      </a>
+
+      <nav class="desktop-tabs" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-tab is-active" aria-current="page">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Courses</span>
+        </a>
+        <a href="my-courses.html" class="nav-tab">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="4" y1="8" x2="7.5" y2="8" />
+            <line x1="4" y1="16" x2="7.5" y2="16" />
+            <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+            <line x1="8.5" y1="8" x2="12" y2="8" />
+            <line x1="8.5" y1="16" x2="12" y2="16" />
+            <g transform="rotate(-14 16 18)">
+              <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+              <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+              <line x1="13.5" y1="16" x2="17" y2="16" />
+            </g>
+          </svg>
+          <span>My Courses</span>
+          <span class="tab-badge is-empty" id="desktopEnrolledBadge">0</span>
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="user-greeting">Welcome, <strong id="userName">User</strong></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="header-band">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="header-sub" id="welcomeLine">Welcome back</p>
+        </div>
+        <span class="status-meta" id="dashboardMeta">Your learning overview</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-band">
+    <div class="container">
+      <section class="stats-grid" aria-label="Learning statistics">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+          </span>
+          <span class="stat-value" id="statVideos">0</span>
+          <span class="stat-label">Videos watched</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M8 13h8M8 17h5"></path>
+            </svg>
+          </span>
+          <span class="stat-value" id="statPdfs">0</span>
+          <span class="stat-label">PDFs opened</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </span>
+          <span class="stat-value" id="statEnrolled">0</span>
+          <span class="stat-label">Courses enrolled</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+            </svg>
+          </span>
+          <span class="stat-value" id="statCompleted">0</span>
+          <span class="stat-label">Lectures completed</span>
+        </article>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="continueHeading">
+        <div class="section-head">
+          <h2 id="continueHeading">Continue Learning</h2>
+          <a class="section-link" href="my-courses.html">View all</a>
+        </div>
+        <div id="continueList" class="continue-grid"></div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="recentHeading">
+        <div class="section-head">
+          <h2 id="recentHeading">Recently Watched</h2>
+          <a class="section-link" href="courses.html">Browse courses</a>
+        </div>
+        <div id="recentList" class="recent-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="dashboard.html" class="mobile-nav-btn is-active" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Courses</span>
+    </a>
+    <a href="my-courses.html" class="mobile-nav-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="4" y1="8" x2="7.5" y2="8" />
+        <line x1="4" y1="16" x2="7.5" y2="16" />
+        <rect x="8.5" y="4" width="3.5" height="16" rx="0.8" />
+        <line x1="8.5" y1="8" x2="12" y2="8" />
+        <line x1="8.5" y1="16" x2="12" y2="16" />
+        <g transform="rotate(-14 16 18)">
+          <rect x="13.5" y="4.5" width="3.5" height="15.5" rx="0.8" />
+          <line x1="13.5" y1="8.5" x2="17" y2="8.5" />
+          <line x1="13.5" y1="16" x2="17" y2="16" />
+        </g>
+      </svg>
+      <span>My Courses</span>
+      <span class="mobile-nav-badge is-empty" id="mobileEnrolledBadge">0</span>
+    </a>
+  </nav>
+
+  <script src="kgs-data.js"></script>
+  <script>
+    (function () {
+      const USER_NAME_KEY = 'kgs_atlas_user_name';
+      const THEME_KEY = 'kgs_atlas_theme';
+
+      const userNameEl = document.getElementById('userName');
+      const welcomeLine = document.getElementById('welcomeLine');
+      const dashboardMeta = document.getElementById('dashboardMeta');
+      const themeToggle = document.getElementById('themeToggle');
+      const brandLogoImg = document.getElementById('brandLogoImg');
+      const desktopEnrolledBadge = document.getElementById('desktopEnrolledBadge');
+      const mobileEnrolledBadge = document.getElementById('mobileEnrolledBadge');
+      const continueList = document.getElementById('continueList');
+      const recentList = document.getElementById('recentList');
+
+      function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) {}
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+
+      brandLogoImg.addEventListener('error', function () {
+        const wrap = brandLogoImg.parentElement;
+        if (!wrap) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'brand-logo-fallback';
+        fallback.textContent = 'K';
+        wrap.replaceChildren(fallback);
+      });
+
+      function getUserName() {
+        try {
+          const saved = localStorage.getItem(USER_NAME_KEY);
+          return saved && saved.trim() ? saved.trim() : 'Learner';
+        } catch (err) {
+          return 'Learner';
+        }
+      }
+
+      function formatRelative(dateString) {
+        const time = new Date(dateString).getTime();
+        if (isNaN(time)) return 'Recently';
+        const diff = Date.now() - time;
+        const mins = Math.floor(diff / 60000);
+        if (mins < 1) return 'Just now';
+        if (mins < 60) return mins + 'm ago';
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return hours + 'h ago';
+        const days = Math.floor(hours / 24);
+        if (days < 7) return days + 'd ago';
+        return new Date(time).toLocaleDateString();
+      }
+
+      function getCourseImage(course) {
+        const image = course && course.image;
+        if (!image) return '';
+        if (typeof image === 'string') return /^https?:\/\//i.test(image) ? image : '';
+        const candidates = [image.large, image.medium, image.small, image.thumb];
+        for (let i = 0; i < candidates.length; i += 1) {
+          if (typeof candidates[i] === 'string' && /^https?:\/\//i.test(candidates[i])) {
+            return candidates[i];
+          }
+        }
+        return '';
+      }
+
+      function getLastWatchedByCourse(watched) {
+        const map = {};
+        watched.forEach(function (item) {
+          if (!item || !item.courseId) return;
+          const key = String(item.courseId);
+          const current = map[key];
+          if (!current || new Date(item.watchedAt).getTime() > new Date(current.watchedAt).getTime()) {
+            map[key] = item;
+          }
+        });
+        return map;
+      }
+
+      function setBadge(el, count) {
+        if (!el) return;
+        el.textContent = String(count);
+        if (count > 0) el.classList.remove('is-empty');
+        else el.classList.add('is-empty');
+      }
+
+      function createEmptyState(message, label, href) {
+        const card = document.createElement('div');
+        card.className = 'empty-card';
+
+        const text = document.createElement('p');
+        text.textContent = message;
+
+        const link = document.createElement('a');
+        link.className = 'empty-btn';
+        link.href = href;
+        link.textContent = label;
+
+        card.append(text, link);
+        return card;
+      }
+
+      function renderStats() {
+        const stats = KGS.getStats();
+
+        document.getElementById('statVideos').textContent = String(stats.videosWatched);
+        document.getElementById('statPdfs').textContent = String(stats.pdfsOpened);
+        document.getElementById('statEnrolled').textContent = String(stats.enrolledCourses);
+        document.getElementById('statCompleted').textContent = String(stats.lecturesCompleted);
+
+        dashboardMeta.textContent = stats.enrolledCourses +
+          (stats.enrolledCourses === 1 ? ' course' : ' courses') + ' · ' +
+          stats.videosWatched + (stats.videosWatched === 1 ? ' video watched' : ' videos watched');
+
+        setBadge(desktopEnrolledBadge, stats.enrolledCourses);
+        setBadge(mobileEnrolledBadge, stats.enrolledCourses);
+      }
+
+      function renderContinueLearning() {
+        continueList.replaceChildren();
+
+        const enrolled = KGS.getEnrolledCourses();
+        if (enrolled.length === 0) {
+          continueList.appendChild(
+            createEmptyState('You have not enrolled in any course yet.', 'Browse Courses', 'courses.html')
+          );
+          return;
+        }
+
+        const detailsCache = KGS.getCourseDetailsCache();
+        const watched = KGS.getWatchedVideos();
+        const lastWatchedByCourse = getLastWatchedByCourse(watched);
+
+        enrolled.sort(function (a, b) {
+          const aLast = lastWatchedByCourse[String(a.id)];
+          const bLast = lastWatchedByCourse[String(b.id)];
+          const aTime = Math.max(
+            new Date(a.enrolledAt || 0).getTime() || 0,
+            aLast ? new Date(aLast.watchedAt).getTime() || 0 : 0
+          );
+          const bTime = Math.max(
+            new Date(b.enrolledAt || 0).getTime() || 0,
+            bLast ? new Date(bLast.watchedAt).getTime() || 0 : 0
+          );
+          return bTime - aTime;
+        });
+
+        enrolled.slice(0, 3).forEach(function (course) {
+          const pct = KGS.computeCourseProgress(course, detailsCache);
+          const lastWatched = lastWatchedByCourse[String(course.id)];
+          const card = document.createElement('article');
+          card.className = 'continue-card';
+
+          const thumb = document.createElement('div');
+          thumb.className = 'continue-thumb';
+          const imageUrl = getCourseImage(course);
+          if (imageUrl) {
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.alt = course.title || 'Course thumbnail';
+            img.loading = 'lazy';
+            img.addEventListener('error', function () {
+              const fallback = document.createElement('span');
+              fallback.className = 'continue-thumb-fallback';
+              fallback.textContent = (course.title || 'K').trim().charAt(0).toUpperCase();
+              thumb.replaceChildren(fallback);
+            });
+            thumb.appendChild(img);
+          } else {
+            const fallback = document.createElement('span');
+            fallback.className = 'continue-thumb-fallback';
+            fallback.textContent = (course.title || 'K').trim().charAt(0).toUpperCase();
+            thumb.appendChild(fallback);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'continue-body';
+
+          const title = document.createElement('h3');
+          title.className = 'continue-title';
+          title.textContent = course.title || 'Untitled Course';
+
+          const track = document.createElement('div');
+          track.className = 'progress-track';
+          const fill = document.createElement('span');
+          fill.className = 'progress-fill';
+          fill.style.width = pct + '%';
+          track.appendChild(fill);
+
+          const meta = document.createElement('div');
+          meta.className = 'continue-meta';
+
+          const pctLabel = document.createElement('span');
+          pctLabel.textContent = pct + '% complete';
+
+          let href = 'course-details.html?id=' + encodeURIComponent(course.id || '');
+          if (course.slug) href += '&slug=' + encodeURIComponent(course.slug);
+
+          if (lastWatched) {
+            href = 'videos-player.html?video_id=' + encodeURIComponent(lastWatched.id || '');
+            if (course.id) href += '&course_id=' + encodeURIComponent(course.id);
+            if (lastWatched.lessonId) href += '&lesson_id=' + encodeURIComponent(lastWatched.lessonId);
+            if (lastWatched.title) href += '&title=' + encodeURIComponent(lastWatched.title);
+          }
+
+          const link = document.createElement('a');
+          link.className = 'continue-link';
+          link.href = href;
+          link.textContent = lastWatched ? 'Resume' : (pct > 0 ? 'Continue' : 'Start learning');
+
+          meta.append(pctLabel, link);
+          body.append(title, track, meta);
+          card.append(thumb, body);
+          continueList.appendChild(card);
+        });
+      }
+
+      function renderRecentWatched() {
+        recentList.replaceChildren();
+
+        const watched = KGS.getWatchedVideos().sort(function (a, b) {
+          return new Date(b.watchedAt).getTime() - new Date(a.watchedAt).getTime();
+        });
+
+        if (watched.length === 0) {
+          recentList.appendChild(
+            createEmptyState('No videos watched yet. Pick a course and start learning.', 'Browse Courses', 'courses.html')
+          );
+          return;
+        }
+
+        watched.slice(0, 5).forEach(function (item) {
+          const link = document.createElement('a');
+          link.className = 'recent-item';
+
+          let href = 'videos-player.html?video_id=' + encodeURIComponent(item.id || '');
+          if (item.courseId) href += '&course_id=' + encodeURIComponent(item.courseId);
+          if (item.lessonId) href += '&lesson_id=' + encodeURIComponent(item.lessonId);
+          if (item.title) href += '&title=' + encodeURIComponent(item.title);
+          link.href = href;
+
+          const icon = document.createElement('span');
+          icon.className = 'recent-icon';
+          icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>';
+
+          const text = document.createElement('span');
+          text.className = 'recent-text';
+
+          const title = document.createElement('span');
+          title.className = 'recent-title';
+          title.textContent = item.title || 'Class Video';
+
+          const sub = document.createElement('span');
+          sub.className = 'recent-sub';
+          sub.textContent = 'Watched ' + formatRelative(item.watchedAt);
+
+          text.append(title, sub);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'recent-arrow';
+          arrow.textContent = '→';
+
+          link.append(icon, text, arrow);
+          recentList.appendChild(link);
+        });
+      }
+
+      function renderAll() {
+        const name = getUserName();
+        userNameEl.textContent = name;
+
+        welcomeLine.replaceChildren(
+          document.createTextNode('Welcome back, '),
+          (function () {
+            const strong = document.createElement('strong');
+            strong.textContent = name;
+            return strong;
+          })(),
+          document.createTextNode(' 👋')
+        );
+
+        renderStats();
+        renderContinueLearning();
+        renderRecentWatched();
+      }
+
+      renderAll();
+      window.addEventListener('pageshow', renderAll);
+      window.addEventListener('storage', renderAll);
+    })();
+  </script>
+  <script src="kgs-pwa.js"></script>
+</body>
+</html>
