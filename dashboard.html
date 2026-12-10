@@ -81,7 +81,10 @@
     body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -91,7 +94,19 @@
       color: var(--color-deep-indigo);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
       transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    button,
+    a,
+    .nav-tab,
+    .mobile-nav-btn {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     .container {
@@ -103,8 +118,7 @@
 
     /* Sticky Top Navigation */
     .navbar {
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       z-index: 20;
       height: 64px;
       background-color: var(--color-paper);
@@ -295,9 +309,10 @@
 
     /* Header Band */
     .header-band {
+      flex-shrink: 0;
       background-color: var(--color-paper);
       border-bottom: 1px solid var(--color-mist);
-      padding: 32px 0;
+      padding: 20px 0;
     }
 
     .header-top {
@@ -337,7 +352,13 @@
 
     /* Main */
     .main-band {
-      padding: 32px 0 64px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 24px 0 40px;
     }
 
     .stats-grid {
@@ -623,10 +644,7 @@
     /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
       display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      flex-shrink: 0;
       z-index: 30;
       height: calc(64px + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -737,16 +755,16 @@
       }
 
       .main-band {
-        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 16px 0 24px;
       }
 
       .header-band {
-        padding: 24px 0;
+        padding: 16px 0;
       }
 
       h1 {
-        font-size: 32px;
-        letter-spacing: -0.8px;
+        font-size: 28px;
+        letter-spacing: -0.7px;
       }
 
       .stats-grid {
@@ -930,13 +948,12 @@
         <div id="recentList" class="recent-list"></div>
       </section>
     </div>
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+      </div>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
-    </div>
-  </footer>
 
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <a href="dashboard.html" class="mobile-nav-btn is-active" aria-current="page">

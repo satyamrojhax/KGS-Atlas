@@ -80,7 +80,10 @@
     body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -90,7 +93,20 @@
       color: var(--color-deep-indigo);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
       transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    button,
+    a,
+    .nav-tab,
+    .mobile-nav-btn,
+    .detail-tab-btn {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     .container {
@@ -102,8 +118,7 @@
 
     /* Sticky Top Navigation */
     .navbar {
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       z-index: 20;
       height: 64px;
       background-color: var(--color-paper);
@@ -283,9 +298,10 @@
 
     /* Classroom Header Band */
     .classroom-header-band {
+      flex-shrink: 0;
       background-color: var(--color-paper);
       border-bottom: 1px solid var(--color-mist);
-      padding-top: 24px;
+      padding-top: 16px;
     }
 
     .page-back-row {
@@ -395,7 +411,13 @@
 
     /* Main Content */
     .main-band {
-      padding: 32px 0 64px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 24px 0 40px;
     }
 
     .cards-grid {
@@ -692,10 +714,7 @@
     /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
       display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      flex-shrink: 0;
       z-index: 30;
       height: calc(64px + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -776,16 +795,16 @@
       }
 
       .classroom-header-band {
-        padding-top: 20px;
+        padding-top: 12px;
       }
 
       h1 {
-        font-size: 24px;
+        font-size: 22px;
         letter-spacing: -0.5px;
       }
 
       .main-band {
-        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 16px 0 24px;
       }
 
       .cards-grid,
@@ -939,13 +958,12 @@
 
   <main class="main-band">
     <div class="container" id="tabContent"></div>
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
+      </div>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <span>Designed &amp; Developed By <a class="footer-credit" href="https://t.me/satyamrojha?text=Hey%2C%20Sathyam%20R." target="_blank" rel="noopener noreferrer"><strong>Satyam RojhaX.</strong></a></span>
-    </div>
-  </footer>
 
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <a href="dashboard.html" class="mobile-nav-btn">
@@ -1143,12 +1161,20 @@
         return 'https://docs.google.com/gview?url=' + encodeURIComponent(normalized);
       }
 
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+      try {
+        localStorage.removeItem(VIDEO_CACHE_KEY);
+        localStorage.removeItem(LESSON_CACHE_KEY);
+      } catch (err) {}
+
       function readVideoCache(id) {
         try {
-          const raw = localStorage.getItem(VIDEO_CACHE_KEY);
+          const raw = sessionStorage.getItem(VIDEO_CACHE_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          return parsed && parsed[id] ? parsed[id] : null;
+          const entry = parsed && parsed[id] ? parsed[id] : null;
+          if (entry && entry.fetchedAt && Date.now() - entry.fetchedAt > CACHE_TTL_MS) return null;
+          return entry;
         } catch (err) {
           return null;
         }
@@ -1156,10 +1182,10 @@
 
       function writeVideoCache(id, data) {
         try {
-          const raw = localStorage.getItem(VIDEO_CACHE_KEY);
+          const raw = sessionStorage.getItem(VIDEO_CACHE_KEY);
           const obj = raw ? JSON.parse(raw) : {};
           obj[id] = { fetchedAt: Date.now(), data: data };
-          localStorage.setItem(VIDEO_CACHE_KEY, JSON.stringify(obj));
+          sessionStorage.setItem(VIDEO_CACHE_KEY, JSON.stringify(obj));
         } catch (err) {}
       }
 
@@ -1219,10 +1245,12 @@
 
       function readLessonCache(id) {
         try {
-          const raw = localStorage.getItem(LESSON_CACHE_KEY);
+          const raw = sessionStorage.getItem(LESSON_CACHE_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          return parsed && parsed[id] ? parsed[id] : null;
+          const entry = parsed && parsed[id] ? parsed[id] : null;
+          if (entry && entry.fetchedAt && Date.now() - entry.fetchedAt > CACHE_TTL_MS) return null;
+          return entry;
         } catch (err) {
           return null;
         }
@@ -1230,10 +1258,10 @@
 
       function writeLessonCache(id, data) {
         try {
-          const raw = localStorage.getItem(LESSON_CACHE_KEY);
+          const raw = sessionStorage.getItem(LESSON_CACHE_KEY);
           const obj = raw ? JSON.parse(raw) : {};
           obj[id] = { fetchedAt: Date.now(), data: data };
-          localStorage.setItem(LESSON_CACHE_KEY, JSON.stringify(obj));
+          sessionStorage.setItem(LESSON_CACHE_KEY, JSON.stringify(obj));
         } catch (err) {}
       }
 
